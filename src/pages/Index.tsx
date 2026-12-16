@@ -1,416 +1,183 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { SEO } from "@/components/SEO";
-import { PressLogos } from "@/components/PressLogos";
-import { NachtunruheLeadMagnet } from "@/components/NachtunruheLeadMagnet";
-import { Mail, MessageCircle, Heart, Home, Building, ArrowRight, GraduationCap, CheckCircle2, Quote, Download, ShoppingCart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import { Wallet, Accessibility, Bath, Footprints, Utensils, Puzzle, Handshake, Brain, PhoneCall, Users, MessageCircle } from "lucide-react";
+import { Page, Band, Split, Kicker, H1, H2, Lead, P, Btn, Btns, Chips, Photo, Card, IconTile, Quote, FaqList, faqSchema, LeitfadenSection, KanalSection, GespraechSection, PhoneIcon, WaIcon, FaqItem } from "@/components/site";
+import { CALENDLY_URL, WHATSAPP_CHANNEL_URL } from "@/lib/links";
 
-const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
-const homepageEinleitung = publicAsset("assets/homepage-einleitung.webp");
-const radkaPortrait = publicAsset("assets/radka-portrait.webp");
-const buchCover = publicAsset("assets/buch-cover.webp");
-const seniorenbetreuung = publicAsset("assets/seniorenbetreuung.webp");
-
-const stats = [
-  { value: "15+", label: "Jahre Erfahrung" },
-  { value: "500+", label: "begleitete Familien" },
-  { value: "Online", label: "im DACH-Raum" },
+const calls = [
+  { text: "„Die Mama will sich nicht waschen lassen.“", from: "Die Betreuerin, 8:15 Uhr" },
+  { text: "„Brauchen wir ein Pflegebett? Wer bezahlt das?“", from: "Die Betreuerin, 14:30 Uhr" },
+  { text: "„Der Papa steht wieder auf und will nach Hause.“", from: "Die Betreuerin, 2:40 Uhr" },
+  { text: "„Ich weiß nicht mehr, was ich ihr raten soll.“", from: "Du, am nächsten Morgen" },
 ];
 
-const targetGroups = [
-  {
-    icon: Heart,
-    title: "Pflegende Angehörige",
-    description: "Sie betreuen einen Menschen mit Demenz und fühlen sich überfordert? Ich helfe Ihnen.",
-    href: "/fuer-angehoerige",
-  },
-  {
-    icon: Home,
-    title: "Begleitprogramm bei 24h-Betreuung",
-    description: "Die Betreuung zuhause wird immer schwieriger? Ich begleite Töchter und Söhne zu mehr Sicherheit und Stabilität.",
-    href: "/24h-betreuung",
-  },
-  {
-    icon: Building,
-    title: "Pflegeeinrichtungen",
-    description: "Sie möchten Ihr Team im Umgang mit Demenz schulen? Ich komme zu Ihnen.",
-    href: "/demenz-schulungen",
-  },
+const themen = [
+  { icon: Wallet, t: "Pflegegeld", d: "Antrag und Begutachtung: worauf es ankommt, damit eure Situation richtig eingeschätzt wird." },
+  { icon: Accessibility, t: "Hilfsmittel", d: "Was es gibt, was euch den Alltag erleichtert und wie ihr dazu kommt." },
+  { icon: Bath, t: "Körperpflege und Alltag", d: "Waschen, Anziehen, Essen, Schlafen: alle Aktivitäten des täglichen Lebens, Schritt für Schritt." },
+  { icon: Footprints, t: "Mobilität", d: "Sicher bewegen, aufstehen, gehen. Damit Kräfte erhalten bleiben." },
+  { icon: Utensils, t: "Ernährung und PEG-Sonde", d: "Essen und Trinken im Alter und die Versorgung über eine PEG-Sonde." },
+  { icon: Puzzle, t: "Aktivierung", d: "Beschäftigung, die Freude macht und Fähigkeiten erhält." },
+  { icon: Handshake, t: "Zusammenarbeit mit der Betreuungskraft", d: "Klare Absprachen, weniger Missverständnisse, ein gutes Miteinander." },
+  { icon: Brain, t: "Demenz", d: "Verstehen, was passiert, und richtig reagieren. Mein Spezialgebiet." },
 ];
 
-const services = [
-  {
-    icon: Heart,
-    title: "Für Angehörige",
-    description: "Begleitung und Coaching für pflegende Angehörige – damit Sie den Alltag mit Demenz meistern.",
-    features: ["Online-Begleitprogramm", "Einzelberatung", "Community"],
-    href: "/fuer-angehoerige",
-  },
-  {
-    icon: Home,
-    title: "Begleitprogramm bei 24h-Betreuung",
-    description: "Begleitung für Töchter und Söhne, wenn Demenz und die Betreuung zuhause zur Belastung werden.",
-    features: ["6 bis 8 Wochen Begleitung", "Konkrete Fallbesprechungen", "Mehr Sicherheit im Alltag"],
-    href: "/24h-betreuung",
-  },
-  {
-    icon: GraduationCap,
-    title: "Schulungen",
-    description: "Praxisnahe Fortbildungen für Pflegepersonal, Einrichtungen und Ehrenamtliche.",
-    features: ["Online-Workshops", "Vor-Ort-Seminare", "Individuelle Konzepte"],
-    href: "/demenz-schulungen",
-  },
+const faqs: FaqItem[] = [
+  { q: "Was macht Radka Eder bei FokusDemenz?", a: "Radka Eder ist diplomierte Gesundheits- und Krankenpflegerin und langjährige Führungskraft in der Pflege aus Österreich. Mit FokusDemenz begleitet sie Familien, deren Mutter oder Vater zuhause von einer 24-Stunden-Betreuung versorgt wird, bei allen Pflegethemen. Sie ist auf Demenz spezialisiert und zeigt bei jedem Thema, was gilt, wenn Demenz dazukommt. Außerdem schult sie Betreuungs- und Pflegekräfte von Agenturen." },
+  { q: "Bei welchen Themen hilfst du?", a: "Bei allem, was eine Pflege zuhause ausmacht: Pflegegeld, Hilfsmittel, Körperpflege, Mobilität, Ernährung und PEG-Sonde, Aktivierung, Zusammenarbeit mit der Betreuungskraft und Demenz. Auf Wunsch auch Fachvorträge zu Diabetes, Wundmanagement oder Palliativversorgung." },
+  { q: "Was kostet die Begleitung?", a: "Der Leitfaden, der WhatsApp-Kanal und das erste Gespräch sind kostenlos. Das Familienseminar kostet 600 € für 3 Stunden, mit bis zu 20 Personen aus eurer Familie. Bei Bedarf gibt es ein individuelles Angebot." },
+  { q: "Findet alles online statt?", a: "Ja. Für Familien läuft alles online, per Telefon oder Videocall. So kann die ganze Familie dabei sein, auch wenn sie an verschiedenen Orten wohnt." },
 ];
 
-const testimonials = [
-  {
-    quote: "Nach dem Begleitprogramm habe ich 80% weniger Konfliktsituationen mit meinem Vater. Ich weiß jetzt, wie ich reagieren muss.",
-    name: "Thomas S.",
-    role: "Sohn eines Demenzpatienten",
-  },
-  {
-    quote: "Frau Eder hat unser gesamtes Team geschult. Die Zusammenarbeit mit unseren Demenz-Bewohnern hat sich spürbar verbessert.",
-    name: "Pflegedienstleitung",
-    role: "Seniorenheim Niederösterreich",
-  },
-];
+const Index = () => (
+  <Page
+    title="24-Stunden-Betreuung zuhause: Pflegewissen für Angehörige | FokusDemenz"
+    description="Deine Mutter oder dein Vater wird zuhause von einer 24-Stunden-Kraft betreut? Pflegeexpertin Radka Eder hilft bei Pflegegeld, Hilfsmitteln, Körperpflege, Mobilität und Demenz. Gratis-Leitfaden und Familienseminar online."
+    path="/"
+    faqData={faqSchema(faqs)}
+  >
+    <Band tone="hero">
+      <Split>
+        <div>
+          <Kicker>Für Familien mit 24-Stunden-Betreuung</Kicker>
+          <H1>Mama oder Papa wird zuhause betreut. Und du weißt endlich, was zu tun ist.</H1>
+          <Lead>Pflegegeld, Hilfsmittel, Körperpflege, unruhige Nächte, Ärger mit der Betreuerin: Wenn ein Elternteil zuhause betreut wird, landen alle Fragen bei dir. Ich bin Radka Eder, diplomierte Pflegefachkraft mit über 15 Jahren Erfahrung und Spezialistin für Demenz. Ich gebe dir und eurer Betreuungskraft das Wissen, das ihr im Alltag wirklich braucht.</Lead>
+          <Btns>
+            <Btn to={CALENDLY_URL} icon={<PhoneIcon />}>Kostenloses Gespräch buchen</Btn>
+            <Btn to={WHATSAPP_CHANNEL_URL} variant="wa" icon={<WaIcon />}>WhatsApp-Kanal abonnieren</Btn>
+          </Btns>
+          <p className="text-[0.95rem] mt-4">Alles online, egal wo ihr wohnt. Das erste Gespräch ist kostenlos.</p>
+          <Chips items={["Dipl. Gesundheits- und Krankenpflegerin", "Langjährige Führungskraft in der Pflege", "15+ Jahre Altenpflege", "MAS Demenztrainerin"]} />
+          <p className="text-[0.95rem] text-muted-foreground mt-5">
+            Sie führen eine Betreuungs- oder Pflegepersonalagentur?{" "}
+            <Link to="/fuer-agenturen" className="text-primary font-semibold underline underline-offset-2">Zum Bereich für Agenturen</Link>
+          </p>
+        </div>
+        <Photo src="hero-begleitung.webp" alt="Radka Eder im Gespräch mit einem älteren Herrn im Garten" ratio="aspect-[4/3.3]" eager width={1400} height={933} />
+      </Split>
+    </Band>
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
-      <SEO
-        title="FokusDemenz – Demenzbegleitung von Radka Eder"
-        description="Professionelle Demenzbegleitung für Angehörige, 24h-Betreuung und Pflegeteams im DACH-Raum. Online & vor Ort in Österreich."
-        canonical="https://www.fokusdemenz.at/"
-      />
-      <Header />
-      <main id="main-content">
-        {/* Hero Section */}
-        <section className="pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-b from-secondary/60 via-background to-background relative overflow-hidden animate-fade-in">
-          <div className="container-narrow mx-auto relative z-10">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="text-center md:text-left">
-                <h1 className="font-display text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-foreground leading-[1.15] mb-6 animate-fade-in" style={{ animationDelay: "100ms" }}>
-                  Demenz verstehen.
-                  <br />
-                  <span className="text-primary">Alltag meistern.</span>
-                  <br />
-                  <span className="text-muted-foreground font-medium text-3xl md:text-4xl lg:text-[2.5rem]">Orientierung finden.</span>
-                </h1>
-                <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto md:mx-0 mb-10 leading-relaxed animate-fade-in" style={{ animationDelay: "200ms" }}>
-                  Ich helfe Angehörigen, Betreuungspersonen und Pflegeteams, Demenz besser zu verstehen und den Alltag spürbar zu entlasten.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in" style={{ animationDelay: "300ms" }}>
-                  <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <Link to="/kontakt">
-                      <Mail className="h-4 w-4 mr-2" />
-                      Per Kontaktformular
-                    </Link>
-                  </Button>
-                  <Button size="lg" variant="outline" asChild className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <a href="https://wa.me/436645477490" target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="h-4 w-4 mr-2" />
-                      Nachricht via WhatsApp
-                    </a>
-                  </Button>
-                </div>
-              </div>
-              <div className="flex justify-center animate-scale-in" style={{ animationDelay: "400ms" }}>
-                <img
-                  src={homepageEinleitung}
-                  alt="Radka Eder bei der Demenzbegleitung mit Senioren"
-                  className="rounded-3xl shadow-xl w-full max-w-md object-cover aspect-[4/3]"
-                  loading="eager"
-                  fetchPriority="high"
-                  width={448}
-                  height={336}
-                />
-              </div>
+    <Band>
+      <Split>
+        <div>
+          <Kicker>Kennst du das?</Kicker>
+          <H2>Die Betreuung ist organisiert. Trotzdem landet alles bei dir.</H2>
+          <P>Du hast eine 24-Stunden-Kraft gefunden. Du bezahlst sie. Und dachtest, jetzt wird es leichter.</P>
+          <P>Stattdessen klingelt dein Handy. In der Arbeit, am Abend, mitten in der Nacht. Die Betreuerin fragt dich Dinge, die du selbst nicht weißt. Und du sitzt viele Kilometer entfernt und sollst entscheiden.</P>
+          <P><b>Dir fehlt nicht der gute Wille. Dir fehlt jemand, der dir erklärt, was zu tun ist.</b> Genau das mache ich.</P>
+        </div>
+        <div className="grid gap-3.5">
+          {calls.map((c, i) => (
+            <div key={c.from} className={`bg-card border border-border px-5 py-4 max-w-[420px] w-full text-lg font-semibold leading-snug ${i % 2 === 1 ? "ml-auto rounded-[22px_22px_6px_22px] bg-sand" : "rounded-[22px_22px_22px_6px]"}`}>
+              {c.text}
+              <small className="block text-sm font-normal text-muted-foreground mt-1.5">{c.from}</small>
             </div>
+          ))}
+        </div>
+      </Split>
+    </Band>
 
-            {/* Stats */}
-            <div className="flex flex-wrap justify-center gap-8 md:gap-16 mt-16 animate-fade-in" style={{ animationDelay: "400ms" }}>
-              {stats.map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold text-accent">{stat.value}</div>
-                  <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+    <Band tone="sand">
+      <Kicker>Bei diesen Themen begleite ich euch</Kicker>
+      <H2>Alles, was eine Pflege zuhause ausmacht</H2>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-8">
+        {themen.map((t) => (
+          <Card key={t.t}>
+            <IconTile><t.icon /></IconTile>
+            <h3 className="text-xl font-bold leading-tight mb-2">{t.t}</h3>
+            <p className="text-muted-foreground leading-relaxed">{t.d}</p>
+          </Card>
+        ))}
+      </div>
+      <p className="text-muted-foreground mt-6">Auf Wunsch Fachvorträge zu Diabetes, Wundmanagement und Palliativversorgung.</p>
+    </Band>
 
-        {/* Für wen ist FokusDemenz? */}
-        <section className="section-padding bg-section-soft animate-fade-in" id="zielgruppen">
-          <div className="container-narrow mx-auto">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">
-                Für wen ist FokusDemenz?
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Finden Sie das passende Angebot für Ihre Situation.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-              {targetGroups.map((group, index) => (
-                <Card
-                  key={group.title}
-                  className="group bg-background border-border hover:border-primary/20 card-hover animate-fade-in"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <CardContent className="p-8">
-                    <group.icon className="h-8 w-8 text-primary mb-6" />
-                    <h3 className="font-display text-xl font-semibold text-primary mb-3">
-                      {group.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {group.description}
-                    </p>
-                    <Button asChild variant="ghost" className="group/btn text-primary hover:text-primary p-0 h-auto font-semibold">
-                      <Link to={group.href}>
-                        Mehr erfahren
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+    <Band>
+      <Split>
+        <Photo src="radka-gehirn.webp" alt="Radka Eder, Pflegeexpertin mit Spezialisierung auf Demenz" ratio="aspect-[4/4.6]" className="max-w-md w-full mx-auto" width={900} height={1350} />
+        <div>
+          <Kicker>Was mich unterscheidet</Kicker>
+          <H2>Bei jedem Thema denke ich Demenz mit</H2>
+          <P>Viele Menschen, die zuhause betreut werden, haben eine Demenz oder bekommen sie im Lauf der Zeit. Dann funktioniert vieles anders, als es im Ratgeber steht.</P>
+          <ul className="grid gap-3 my-6">
+            {[
+              ["Körperpflege:", "Wer nicht mehr versteht, warum eine fremde Frau ihn ausziehen will, wehrt sich. Mit dem richtigen Ablauf geht es ruhiger."],
+              ["Essen und Trinken:", "Wer vergisst, dass er Durst hat, trinkt zu wenig. Es gibt Wege, die im Alltag funktionieren."],
+              ["Pflegegeld:", "Bei Demenz gibt es Besonderheiten, die viele Familien nicht kennen."],
+            ].map(([b, t]) => (
+              <li key={b} className="bg-sand rounded-2xl px-5 py-4 leading-relaxed"><b>{b}</b> {t}</li>
+            ))}
+          </ul>
+          <P>Du bekommst also beides: Pflegewissen für den Alltag und den Blick einer Spezialistin für Demenz. Mit oder ohne Diagnose.</P>
+        </div>
+      </Split>
+    </Band>
 
-        {/* Meine Angebote */}
-        <section className="section-padding bg-background animate-fade-in" id="angebote">
-          <div className="container-narrow mx-auto">
-            <div className="text-center mb-12 md:mb-16">
-              <span className="eyebrow">Meine Angebote</span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-primary">
-                Wie ich Sie unterstütze
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-              {services.map((service, index) => (
-                <Card key={service.title} className="group bg-card border-border hover:border-primary/20 card-hover animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <CardContent className="p-8">
-                    <service.icon className="h-8 w-8 text-primary mb-6" />
-                    <h3 className="font-display text-xl font-semibold text-primary mb-3">
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-6 leading-relaxed text-sm">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      {service.features.map((f) => (
-                        <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                    <Button asChild variant="ghost" className="group/btn text-primary hover:text-primary p-0 h-auto font-semibold">
-                      <Link to={service.href}>
-                        Mehr erfahren
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+    <Band tone="sand">
+      <Kicker>So begleite ich euch</Kicker>
+      <H2>Der erste Schritt ist kostenlos</H2>
+      <div className="grid gap-5 md:grid-cols-3 mt-8">
+        <Card>
+          <IconTile><PhoneCall /></IconTile>
+          <h3 className="text-xl font-bold mb-2">Kostenloses Gespräch</h3>
+          <p className="text-muted-foreground leading-relaxed mb-3">Erzähl mir von eurer Situation. Wir schauen gemeinsam, was euch jetzt am meisten hilft.</p>
+          <p className="font-semibold text-[0.95rem] mb-5">30 Minuten · ich rufe dich an</p>
+          <Btn to={CALENDLY_URL} className="mt-auto self-start">Termin aussuchen</Btn>
+        </Card>
+        <Card>
+          <IconTile><Users /></IconTile>
+          <h3 className="text-xl font-bold mb-2">Familienseminar</h3>
+          <p className="text-muted-foreground leading-relaxed mb-3">Alle in der Familie bekommen denselben Wissensstand. Eure Fragen bestimmen das Programm, vom Pflegegeld bis zur Demenz.</p>
+          <p className="font-semibold text-[0.95rem] mb-5">Online · 3 Stunden · bis 20 Personen · 600 €</p>
+          <Btn to="/familienseminar" variant="lila" className="mt-auto self-start">Zum Familienseminar</Btn>
+        </Card>
+        <Card>
+          <IconTile><MessageCircle /></IconTile>
+          <h3 className="text-xl font-bold mb-2">WhatsApp-Kanal</h3>
+          <p className="text-muted-foreground leading-relaxed mb-3">Kurze Impulse für die Pflege zuhause, Einladungen zu Webinaren und offene Seminare zu besonderen Konditionen.</p>
+          <p className="font-semibold text-[0.95rem] mb-5">Kostenlos · jederzeit abbestellbar</p>
+          <Btn to={WHATSAPP_CHANNEL_URL} variant="wa" className="mt-auto self-start">Kanal abonnieren</Btn>
+        </Card>
+      </div>
+    </Band>
 
-        {/* Begleitprogramm bei Demenz und 24h-Betreuung */}
-        <section className="section-padding bg-section-soft animate-fade-in">
-          <div className="container-narrow mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div>
-                <span className="eyebrow">Neu im Fokus</span>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-5">
-                  Begleitprogramm bei Demenz und 24h-Betreuung
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                  Wenn die Betreuung eines Elternteils zuhause mit 24h-Betreuung immer schwieriger wird, begleite ich Töchter und Söhne dabei, wieder mehr Sicherheit, Orientierung und Zusammenarbeit in den Alltag zu bringen.
-                </p>
-                <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold rounded-full px-8 py-6 transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                  <Link to="/24h-betreuung">
-                    Mehr erfahren
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-              <div className="flex justify-center">
-                <img
-                  src={seniorenbetreuung}
-                  alt="Begleitung bei Demenz und 24h-Betreuung zuhause"
-                  className="rounded-3xl shadow-lg w-full max-w-md object-cover aspect-[4/3]"
-                  loading="lazy"
-                  width={448}
-                  height={336}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+    <div className="border-t border-border"><LeitfadenSection /></div>
 
-        {/* Über mich */}
-        <section className="section-padding bg-section-soft animate-fade-in" id="ueber-mich">
-          <div className="container-narrow mx-auto">
-            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div>
-                <span className="eyebrow">Über mich</span>
-                <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-2 animate-fade-in" style={{ animationDelay: "100ms" }}>
-                  Radka Eder
-                </h2>
-                <p className="text-muted-foreground font-medium mb-6 animate-fade-in" style={{ animationDelay: "150ms" }}>Demenzexpertin & Trainerin</p>
-                <blockquote className="font-display text-xl italic text-primary/80 mb-6 border-l-4 border-gold pl-4 animate-fade-in" style={{ animationDelay: "200ms" }}>
-                  „Ich übersetze Demenz"
-                </blockquote>
-                <p className="text-muted-foreground leading-relaxed mb-6 animate-fade-in" style={{ animationDelay: "250ms" }}>
-                  Als diplomierte Gesundheits- und Krankenpflegerin mit über 15 Jahren Erfahrung in der Altenpflege habe ich mich auf Demenzbegleitung spezialisiert. Ich mache komplexes Wissen verständlich und gebe praktische Werkzeuge an die Hand.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-8 animate-fade-in" style={{ animationDelay: "300ms" }}>
-                  {["Dipl. Gesundheits- und Krankenpflegerin", "Demenztrainerin", "Buchautorin"].map((tag) => (
-                    <span key={tag} className="bg-primary/8 text-primary text-sm font-medium px-3 py-1.5 rounded-full">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="animate-fade-in" style={{ animationDelay: "350ms" }}>
-                  <Button asChild variant="ghost" className="group/btn text-primary hover:text-primary p-0 h-auto font-semibold">
-                    <Link to="/ueber-mich">
-                      Mehr über mich
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-              <div className="flex justify-center animate-scale-in" style={{ animationDelay: "200ms" }}>
-                <img
-                  src={radkaPortrait}
-                  alt="Radka Eder – Demenzexpertin und Trainerin"
-                  className="w-64 h-80 md:w-80 md:h-96 rounded-3xl object-cover object-top shadow-lg"
-                  loading="lazy"
-                  width={320}
-                  height={384}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+    <Band>
+      <Split>
+        <Photo src="radka-fenster.webp" alt="Radka Eder" ratio="aspect-[4/4.6]" className="max-w-md w-full mx-auto" width={900} height={1350} />
+        <div>
+          <Kicker>Über mich</Kicker>
+          <H2>Ich bin Radka Eder. Ich weiß, wie Pflege zuhause gelingt.</H2>
+          <P>Seit über 15 Jahren arbeite ich in der Altenpflege, viele Jahre davon als Führungskraft, unter anderem in der Leitung des Betreuungs- und Pflegedienstes. Vieles, was für dich gerade neu ist, habe ich schon oft erlebt.</P>
+          <P>Angefangen hat alles mit meiner Urgroßmutter. Sie galt als „verrückt“, niemand erkannte ihre Demenz. Ihr Leben hätte anders verlaufen können, wenn die Menschen um sie herum mehr gewusst hätten. Deshalb gebe ich mein Wissen heute weiter.</P>
+          <Quote>Menschen mit Demenz brauchen nicht nur Pflege. Sie brauchen Menschen, die sie verstehen.</Quote>
+          <Btn to="/ueber-mich" variant="ghost">Mehr über mich</Btn>
+        </div>
+      </Split>
+    </Band>
 
-        {/* Testimonials */}
-        <section className="section-padding bg-background animate-fade-in" id="referenzen">
-          <div className="container-narrow mx-auto">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-14">
-              Was Kunden sagen
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {testimonials.map((t, i) => (
-                <div key={i} className="bg-card border border-border rounded-2xl p-8 relative card-hover animate-fade-in" style={{ animationDelay: `${i * 100}ms` }}>
-                  <Quote className="h-8 w-8 text-accent/40 mb-4" />
-                  <p className="text-foreground leading-relaxed mb-6 italic">„{t.quote}"</p>
-                  <div>
-                    <p className="font-semibold text-primary">{t.name}</p>
-                    <p className="text-sm text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+    <KanalSection />
 
-        {/* Mein Buch */}
-        <section className="section-padding bg-section-soft animate-fade-in" id="buch">
-          <div className="container-narrow mx-auto">
-            <div className="max-w-4xl mx-auto">
-              <div className="grid md:grid-cols-5 gap-10 items-center">
-                <div className="md:col-span-2 flex justify-center">
-                  <img
-                    src={buchCover}
-                    alt='Kinderbuch "Oma hat den Montag vergessen" – zehn Geschichten über Demenz für Kinder ab 5 Jahren'
-                    className="w-48 md:w-56 h-auto rounded-xl shadow-lg"
-                    loading="lazy"
-                    width={224}
-                    height={320}
-                  />
-                </div>
-                <div className="md:col-span-3">
-                  <span className="eyebrow text-accent">Mein Buch</span>
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-2">
-                    Oma hat den Montag vergessen
-                  </h2>
-                  <p className="text-muted-foreground font-medium mb-4">
-                    Zehn Geschichten über Demenz für Kinder und Familien.
-                  </p>
-                  <p className="text-muted-foreground leading-relaxed mb-4">
-                    <em>Oma hat den Montag vergessen</em> begleitet Kinder ab 5 Jahren mit zehn liebevoll illustrierten Geschichten durch die Welt der Demenz: einfühlsam, kindgerecht und ohne falsche Schönfärberei. Das Buch fördert Empathie, gibt Eltern einen sanften Einstieg in schwierige Gespräche und eignet sich zum Vorlesen zuhause wie auch in Kita und Schule.
-                  </p>
-                  <p className="text-accent font-medium italic mb-4">
-                    Weil Verstehen der erste Schritt zum Mitgefühl ist.
-                  </p>
-                  <p className="text-muted-foreground mb-6">
-                    Lernen Sie das Buch kennen — ganz ohne Risiko. Laden Sie sich jetzt zwei Geschichten kostenlos herunter oder bestellen Sie das Buch direkt auf Amazon.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-6 py-5 transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <a href="https://alfima.com/radka/leseprobe-oma-hat-den-montag-vergessen" target="_blank" rel="noopener noreferrer">
-                      <Download className="h-4 w-4 mr-2" />
-                      Leseprobe herunterladen
-                    </a>
-                    </Button>
-                    <Button size="lg" variant="outline" asChild className="border-accent text-accent hover:bg-accent hover:text-accent-foreground font-semibold px-6 py-5 transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                      <a href="https://www.amazon.de/Oma-hat-den-Montag-vergessen/dp/B0FRXZZK5Z" target="_blank" rel="noopener noreferrer">
-                        <ShoppingCart className="h-4 w-4 mr-2" />
-                        Jetzt auf Amazon bestellen
-                      </a>
-                    </Button>
-                  </div>
+    <Band tone="sand">
+      <Split reverse>
+        <Photo src="radka-buehne.webp" alt="Radka Eder bei einem Vortrag" ratio="aspect-[16/10]" width={1280} height={853} />
+        <div>
+          <Kicker>Für Agenturen</Kicker>
+          <H2>Fortbildungen für Betreuungs- und Pflegekräfte</H2>
+          <P>Für 24-Stunden-Agenturen und Pflegepersonalagenturen: Online-Fortbildungen vom Pflege-ABC bis zur Palliativversorgung, mit Themen nach Ihrem Bedarf und festen Fragerunden. Material bei Bedarf in der Sprache Ihrer Kräfte.</P>
+          <Btns><Btn to="/fuer-agenturen" variant="lila">Zum Bereich für Agenturen</Btn></Btns>
+        </div>
+      </Split>
+    </Band>
 
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+    <Band>
+      <Kicker>Kurz erklärt</Kicker>
+      <H2>Häufige Fragen</H2>
+      <FaqList items={faqs} />
+    </Band>
 
-        {/* Lead Magnet: Nachtunruhe */}
-        <NachtunruheLeadMagnet />
-
-        {/* Presse */}
-        <PressLogos />
-
-        {/* CTA */}
-        <section className="section-padding bg-section-soft animate-fade-in" id="kontakt">
-          <div className="container-narrow mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">
-              Bereit für den ersten Schritt?
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-10 text-lg">
-              Schreiben Sie mir – ich melde mich in der Regel innerhalb von 24 Stunden persönlich bei Ihnen.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                <Link to="/kontakt">
-                  <Mail className="h-4 w-4 mr-2" />
-                  Per Kontaktformular
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="px-8 py-6 text-base border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                <a href="https://wa.me/436645477490" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  Nachricht via WhatsApp
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
-  );
-};
+    <div className="border-t border-border"><GespraechSection /></div>
+  </Page>
+);
 
 export default Index;

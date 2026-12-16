@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { lazy, Suspense } from "react";
 import ScrollToTop from "./components/ScrollToTop";
@@ -10,12 +10,10 @@ import CookieBanner from "./components/CookieBanner";
 import Index from "./pages/Index";
 
 const Angehoerige = lazy(() => import("./pages/Angehoerige"));
-const Schulungen = lazy(() => import("./pages/Schulungen"));
-const ProgrammDetail = lazy(() => import("./pages/ProgrammDetail"));
-const Betreuung24h = lazy(() => import("./pages/Betreuung24h"));
+const Familienseminar = lazy(() => import("./pages/Familienseminar"));
+const Agenturen = lazy(() => import("./pages/Agenturen"));
 const UeberMich = lazy(() => import("./pages/UeberMich"));
 const Kontakt = lazy(() => import("./pages/Kontakt"));
-const Faq = lazy(() => import("./pages/Faq"));
 const Videos = lazy(() => import("./pages/Videos"));
 const Impressum = lazy(() => import("./pages/Impressum"));
 const Datenschutz = lazy(() => import("./pages/Datenschutz"));
@@ -38,15 +36,17 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/fuer-angehoerige" element={<Angehoerige />} />
-              <Route path="/demenz-schulungen" element={<Schulungen />} />
-              <Route path="/demenz-schulungen/:slug" element={<ProgrammDetail />} />
-              <Route path="/24h-betreuung" element={<Betreuung24h />} />
+              <Route path="/familienseminar" element={<Familienseminar />} />
+              <Route path="/fuer-agenturen" element={<Agenturen />} />
               <Route path="/ueber-mich" element={<UeberMich />} />
               <Route path="/kontakt" element={<Kontakt />} />
-              <Route path="/faq" element={<Faq />} />
               <Route path="/videos" element={<Videos />} />
               <Route path="/impressum" element={<Impressum />} />
               <Route path="/datenschutz" element={<Datenschutz />} />
+              {/* Frühere Adressen führen auf die neuen Seiten */}
+              <Route path="/24h-betreuung" element={<Navigate to="/fuer-angehoerige" replace />} />
+              <Route path="/demenz-schulungen/*" element={<Navigate to="/fuer-agenturen" replace />} />
+              <Route path="/faq" element={<Navigate to="/" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

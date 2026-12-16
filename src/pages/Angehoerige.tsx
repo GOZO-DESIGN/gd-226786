@@ -1,302 +1,83 @@
-import { Link } from "react-router-dom";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { SEO } from "@/components/SEO";
-import { Mail, MessageCircle, Heart, Brain, ShieldAlert, Users, ArrowRight, CheckCircle2, Quote, ChevronDown, Zap, Target, Smile } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { Compass, GraduationCap, MapPin } from "lucide-react";
+import { Page, Band, Split, Kicker, H1, H2, Lead, P, Btn, Btns, Photo, Card, IconTile, FaqList, faqSchema, LeitfadenSection, KanalSection, GespraechSection, PhoneIcon, FaqItem } from "@/components/site";
+import { CALENDLY_URL } from "@/lib/links";
 
-const homepageAlternative = `${import.meta.env.BASE_URL}assets/homepage-alternative.webp`;
-
-const challenges = [
-  {
-    icon: Zap,
-    title: "Erschöpfung und Überforderung",
-    description: "Die 24/7 Betreuung zehrt an Ihren Kräften. Sie fühlen sich ausgelaugt und wissen nicht, wie lange Sie das noch durchhalten können.",
-  },
-  {
-    icon: Heart,
-    title: "Schuldgefühle und emotionale Last",
-    description: "Bin ich eine schlechte Tochter/Sohn? Diese Gedanken plagen Sie, besonders wenn Sie an Ihre Grenzen stoßen.",
-  },
-  {
-    icon: ShieldAlert,
-    title: "Aggression und Verhaltensänderungen",
-    description: "Wut, Unruhe, Verweigerung – Sie wissen nicht, wie Sie damit umgehen sollen und fühlen sich hilflos.",
-  },
-  {
-    icon: Users,
-    title: "Isolation und fehlendes Verständnis",
-    description: "Ihr soziales Umfeld versteht nicht, was Sie durchmachen. Freunde ziehen sich zurück, und Sie fühlen sich allein.",
-  },
+const gruende = [
+  { icon: Compass, t: "Niemand erklärt euch das System", d: "Pflegegeld, Hilfsmittel, Zuständigkeiten: Familien müssen sich alles selbst zusammensuchen. Meist dann, wenn ohnehin alles brennt." },
+  { icon: GraduationCap, t: "Nicht jede Betreuungskraft hat eine Pflegeausbildung", d: "Viele geben ihr Bestes. Bei Körperpflege, Mobilität, PEG-Sonde oder Demenz stoßen sie aber an Grenzen. Dazu kommen manchmal Sprachbarrieren." },
+  { icon: MapPin, t: "Du bist weit weg und sollst alles lösen", d: "Du organisierst die Betreuung neben Beruf und eigener Familie. Und bekommst nur die Krisen mit, nicht den Alltag." },
 ];
 
-const steps = [
-  { number: "1", title: "Verstehen", description: "Sie lernen, warum Ihr Angehöriger sich so verhält und was in seinem Gehirn passiert." },
-  { number: "2", title: "Anwenden", description: "Sie bekommen konkrete Strategien, die Sie sofort im Alltag einsetzen können." },
-  { number: "3", title: "Entlasten", description: "Sie gewinnen Sicherheit, reduzieren Stress und finden wieder Zeit für sich selbst." },
+const faqs: FaqItem[] = [
+  { q: "Ist das nur etwas für Familien, wenn Demenz im Spiel ist?", a: "Nein. Ich begleite Familien mit 24-Stunden-Betreuung bei allen Pflegethemen. Weil ich auf Demenz spezialisiert bin, zeige ich bei jedem Thema auch, was gilt, wenn Demenz dazukommt." },
+  { q: "Wer hilft mir beim Pflegegeld?", a: "Pflegegeld ist eines meiner Kernthemen. Ich bin Expertin für Pflegegeldbegleitung und erkläre dir, worauf es bei Antrag und Begutachtung ankommt. Im kostenlosen Gespräch schauen wir, wo ihr gerade steht." },
+  { q: "Was kann ich tun, wenn meine Mutter die Betreuerin ablehnt?", a: "Ablehnung hat fast immer einen Grund: Angst, Scham oder das Gefühl, entmündigt zu werden. Hilfreich sind feste Abläufe, eine ruhige Einführung der Betreuerin über vertraute Dinge und keine Diskussionen darüber, ob Hilfe nötig ist." },
+  { q: "Wie unterstütze ich die Betreuungskraft, wenn ich nicht vor Ort bin?", a: "Gib ihr Wissen über deinen Elternteil: Lebensgeschichte, Vorlieben, Abneigungen, Rituale und Lieblingsmusik. Je mehr sie weiß, desto besser kann sie reagieren. Feste Telefonzeiten entlasten euch beide." },
+  { q: "Was hilft bei Unruhe in der Nacht?", a: "Ruhige Nächte beginnen am Tag. Bewegung, Tageslicht und Aufgaben, die Freude machen, stabilisieren die innere Uhr. Am Abend hilft ein Ritual, das jeden Tag gleich ist, und in der Nacht ein leises „Ich bin da“ statt langer Erklärungen. Alles Schritt für Schritt im Gratis-Leitfaden." },
+  { q: "Für wen ist das Familienseminar gedacht?", a: "Für Töchter, Söhne und alle in der Familie, deren Mutter oder Vater zuhause mit einer 24-Stunden-Betreuung lebt. Es findet online statt, bis zu 20 Personen können dabei sein, und es kostet 600 €." },
 ];
 
-const angebote = [
-  {
-    title: "Online-Begleitprogramm",
-    description: "Strukturierte Begleitung über mehrere Wochen mit praktischen Strategien, die Sie sofort anwenden können.",
-    features: ["Wöchentliche Live-Sessions", "Praktische Übungen", "Persönliches Feedback", "Flexible Zeiten"],
-  },
-  {
-    title: "Community für Angehörige",
-    description: "Austausch mit anderen Betroffenen in einer geschützten Gruppe. Sie sind nicht allein.",
-    features: ["Monatliche Treffen", "Erfahrungsaustausch", "Gegenseitige Unterstützung", "Expertenwissen"],
-  },
-];
+const Angehoerige = () => (
+  <Page
+    title="Hilfe für Angehörige bei 24-Stunden-Betreuung | FokusDemenz"
+    description="Deine Mutter oder dein Vater wird zuhause von einer 24-Stunden-Kraft betreut? Hilfe bei Pflegegeld, Hilfsmitteln, Körperpflege, Mobilität, Unruhe und Demenz von Pflegeexpertin Radka Eder."
+    path="/fuer-angehoerige"
+    faqData={faqSchema(faqs)}
+  >
+    <Band tone="hero">
+      <Split>
+        <div>
+          <Kicker>Für Familien</Kicker>
+          <H1>24-Stunden-Betreuung zuhause: Hilfe für Angehörige</H1>
+          <Lead>Du hast für deine Mutter oder deinen Vater eine 24-Stunden-Betreuung organisiert. Und trotzdem tauchen jeden Tag neue Fragen auf. Zum Pflegegeld, zu Hilfsmitteln, zur Körperpflege, zu Stürzen oder unruhigen Nächten. Und du fühlst dich für alles verantwortlich, obwohl du nicht vor Ort bist.</Lead>
+          <Btns>
+            <Btn to={CALENDLY_URL} icon={<PhoneIcon />}>Kostenloses Gespräch buchen</Btn>
+            <Btn to="/fuer-angehoerige#leitfaden" variant="ghost">Gratis-Leitfaden holen</Btn>
+          </Btns>
+        </div>
+        <Photo src="spaziergang.webp" alt="Spaziergang an der frischen Luft mit einer älteren Dame im Rollstuhl" ratio="aspect-[4/3.3]" eager width={1400} height={933} />
+      </Split>
+    </Band>
 
-const testimonials = [
-  {
-    quote: "Endlich jemand, der versteht, was wir durchmachen. Die praktischen Tipps haben unseren Alltag komplett verändert.",
-    name: "Maria K.",
-    role: "Tochter einer Demenzpatientin",
-  },
-  {
-    quote: "Nach dem Begleitprogramm habe ich 80% weniger Konfliktsituationen mit meinem Vater. Ich weiß jetzt, wie ich reagieren muss.",
-    name: "Thomas S.",
-    role: "Sohn eines Demenzpatienten",
-  },
-];
+    <Band>
+      <Kicker>Warum es so schwierig ist</Kicker>
+      <H2>Drei Gründe, die ich immer wieder sehe</H2>
+      <div className="grid gap-5 md:grid-cols-3 mt-8">
+        {gruende.map((g) => (
+          <Card key={g.t}>
+            <IconTile><g.icon /></IconTile>
+            <h3 className="text-xl font-bold leading-tight mb-2">{g.t}</h3>
+            <p className="text-muted-foreground leading-relaxed">{g.d}</p>
+          </Card>
+        ))}
+      </div>
+    </Band>
 
-const faqs = [
-  {
-    question: "Was hilft Angehörigen bei Demenz am meisten?",
-    answer: "Am wichtigsten ist das Verständnis für die Erkrankung und praktische Strategien für den Alltag. In meiner Begleitung lernen Sie, Verhaltensweisen zu verstehen und angemessen zu reagieren.",
-  },
-  {
-    question: "Ist Online-Begleitung genauso wirksam wie vor Ort?",
-    answer: "Ja, oft sogar wirksamer. Sie können bequem von zu Hause teilnehmen, ohne zusätzlichen Stress durch Anfahrt. Die Inhalte sind genauso intensiv und persönlich.",
-  },
-  {
-    question: "Wie schnell sehe ich Ergebnisse?",
-    answer: "Viele Teilnehmer berichten bereits nach der ersten Woche von spürbaren Verbesserungen im Umgang mit herausfordernden Situationen.",
-  },
-  {
-    question: "Kann ich auch nur einzelne Beratungen buchen?",
-    answer: "Ja, ich biete auch Einzelberatungen an. Für nachhaltige Veränderungen empfehle ich jedoch das Begleitprogramm.",
-  },
-];
+    <Band tone="dark">
+      <div className="max-w-3xl">
+        <Kicker dark>Mein Spezialgebiet</Kicker>
+        <H2>Und wenn Demenz dazukommt, weiß ich, was anders ist</H2>
+        <P className="text-aubergine-foreground/85">Bei Demenz funktioniert vieles anders: die Körperpflege, das Essen, der Schlaf, sogar die Begutachtung für das Pflegegeld. Weil Demenz mein Spezialgebiet ist, zeige ich dir bei jedem Thema auch, worauf ihr dann achten müsst.</P>
+        <P className="text-aubergine-foreground/85">So bekommst du Pflegewissen und Demenzwissen aus einer Hand. Von einer diplomierten Pflegefachkraft, die beides aus der Praxis kennt.</P>
+        <Btns>
+          <Btn to="/familienseminar">Zum Familienseminar</Btn>
+          <Btn to={CALENDLY_URL} variant="ghost">Kostenloses Gespräch</Btn>
+        </Btns>
+      </div>
+    </Band>
 
-const Angehoerige = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+    <LeitfadenSection />
 
-  return (
-    <div className="min-h-screen">
-      <SEO
-        title="Demenzbegleitung für Angehörige"
-        description="Sie pflegen einen Menschen mit Demenz? Ich helfe Ihnen mit Verständnis, praktischen Strategien und echter Unterstützung den Alltag zu meistern."
-        canonical="https://www.fokusdemenz.at/fuer-angehoerige"
-        faqData={faqs}
-      />
-      <Header />
-      <main id="main-content">
-        {/* Hero */}
-        <section className="pt-32 pb-20 md:pt-40 md:pb-28 bg-gradient-to-b from-secondary/60 via-background to-background relative overflow-hidden animate-fade-in">
-          <div className="container-narrow mx-auto relative z-10">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div className="text-center md:text-left">
-                <span className="eyebrow">Für Angehörige</span>
-                <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-6 animate-fade-in" style={{ animationDelay: "100ms" }}>
-                  Demenzbegleitung für Angehörige
-                </h1>
-                <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto md:mx-0 mb-10 leading-relaxed animate-fade-in" style={{ animationDelay: "200ms" }}>
-                  Sie pflegen einen Menschen mit Demenz und fühlen sich überfordert? Ich helfe Ihnen, den Alltag zu meistern – mit Verständnis, praktischen Strategien und echter Unterstützung.
-                </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 animate-fade-in" style={{ animationDelay: "300ms" }}>
-                  <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <Link to="/kontakt">
-                      <Mail className="h-4 w-4 mr-2" />
-                      Per Kontaktformular
-                    </Link>
-                  </Button>
-                  <Button size="lg" variant="outline" asChild className="px-8 py-6 text-base border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <a href="https://wa.me/436645477490" target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="h-4 w-4 mr-2" />
-                      Nachricht via WhatsApp
-                    </a>
-                  </Button>
-                </div>
-              </div>
-              <div className="flex justify-center animate-scale-in" style={{ animationDelay: "400ms" }}>
-                <img
-                  src={homepageAlternative}
-                  alt="Einfühlsame Begleitung für Angehörige von Menschen mit Demenz"
-                  className="rounded-3xl shadow-xl w-full max-w-md object-cover aspect-[3/4]"
-                  loading="eager"
-                  fetchPriority="high"
-                  width={448}
-                  height={597}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+    <Band>
+      <Kicker>Häufige Fragen</Kicker>
+      <H2>Was Angehörige mich am häufigsten fragen</H2>
+      <FaqList items={faqs} />
+      <Btns><Btn to="/familienseminar" variant="lila">Mehr zum Familienseminar</Btn></Btns>
+    </Band>
 
-        {/* Herausforderungen */}
-        <section className="section-padding bg-background animate-fade-in">
-          <div className="container-narrow mx-auto">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-4">
-              Kennen Sie diese Herausforderungen?
-            </h2>
-            <p className="text-muted-foreground text-center mb-14 max-w-2xl mx-auto">
-              Sie sind nicht allein. Viele pflegende Angehörige kämpfen mit denselben Problemen.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-              {challenges.map((item, index) => (
-                <div key={item.title} className="group border border-border rounded-2xl p-6 card-hover bg-card animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <item.icon className="h-7 w-7 text-primary mb-5" />
-                  <h3 className="font-display text-lg font-semibold text-primary mb-2">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Mein Ansatz */}
-        <section className="section-padding bg-section-soft animate-fade-in">
-          <div className="container-narrow mx-auto">
-            <div className="text-center mb-14">
-              <span className="eyebrow">Mein Ansatz</span>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-2">
-                Wie ich Angehörige begleite
-              </h2>
-              <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-                „Ich übersetze Demenz" – Ich mache komplexes Wissen verständlich und gebe Ihnen praktische Werkzeuge für den Alltag.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              {steps.map((step, index) => (
-                <div key={step.number} className="text-center animate-fade-in" style={{ animationDelay: `${index * 120}ms` }}>
-                  <div className="w-16 h-16 bg-accent text-accent-foreground rounded-full flex items-center justify-center mx-auto mb-5 text-2xl font-bold font-display">
-                    {step.number}
-                  </div>
-                  <h3 className="font-display text-xl font-semibold text-primary mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Angebote */}
-        <section className="section-padding bg-background animate-fade-in">
-          <div className="container-narrow mx-auto">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-4">
-              Meine Angebote für Angehörige
-            </h2>
-            <p className="text-muted-foreground text-center mb-14">
-              Wählen Sie das Format, das am besten zu Ihrer Situation passt.
-            </p>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {angebote.map((angebot, index) => (
-                <div key={angebot.title} className="group border border-border rounded-2xl p-8 card-hover bg-card animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                  <h3 className="font-display text-xl font-semibold text-primary mb-3">{angebot.title}</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">{angebot.description}</p>
-                  <ul className="space-y-3 mb-8">
-                    {angebot.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CheckCircle2 className="h-4 w-4 text-accent flex-shrink-0" /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                    <Link to="/kontakt">
-                      Mehr erfahren
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Link>
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="section-padding bg-section-soft animate-fade-in">
-          <div className="container-narrow mx-auto">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-14">
-              Was Angehörige sagen
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {testimonials.map((t, i) => (
-                <div key={i} className="bg-background border border-border rounded-2xl p-8 relative card-hover animate-fade-in" style={{ animationDelay: `${i * 100}ms` }}>
-                  <Quote className="h-8 w-8 text-accent/40 mb-4" />
-                  <p className="text-foreground leading-relaxed mb-6 italic">„{t.quote}"</p>
-                  <div>
-                    <p className="font-semibold text-primary">{t.name}</p>
-                    <p className="text-sm text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="section-padding bg-background animate-fade-in">
-          <div className="container-narrow mx-auto max-w-3xl">
-            <span className="eyebrow text-center">Häufige Fragen</span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-12">
-              FAQ für Angehörige
-            </h2>
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className="border border-border rounded-2xl overflow-hidden bg-card animate-fade-in"
-                  style={{ animationDelay: `${index * 80}ms` }}
-                >
-                  <button
-                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors duration-200"
-                  >
-                    <span className="font-display text-base font-semibold text-primary pr-4">{faq.question}</span>
-                    <ChevronDown className={`h-5 w-5 text-primary/40 flex-shrink-0 transition-transform duration-300 ${openFaq === index ? "rotate-180" : ""}`} />
-                  </button>
-                  <div className={`overflow-hidden transition-all duration-300 ${openFaq === index ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}>
-                    <p className="px-6 pb-6 text-muted-foreground leading-relaxed">{faq.answer}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="section-padding bg-section-soft animate-fade-in">
-          <div className="container-narrow mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-primary mb-4">
-              Bereit für den ersten Schritt?
-            </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-10 text-lg">
-              Schreiben Sie mir – ich melde mich in der Regel innerhalb von 24 Stunden persönlich bei Ihnen.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" asChild className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-8 py-6 text-base transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                <Link to="/kontakt">
-                  <Mail className="h-4 w-4 mr-2" />
-                  Per Kontaktformular
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild className="px-8 py-6 text-base border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95">
-                <a href="https://wa.me/436645477490" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="h-4 w-4 mr-2" />
-                  Nachricht via WhatsApp
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
-  );
-};
+    <KanalSection />
+    <GespraechSection />
+  </Page>
+);
 
 export default Angehoerige;

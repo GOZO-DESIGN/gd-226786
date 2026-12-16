@@ -6,52 +6,59 @@
 
 @layer base {
   :root {
-    /* FokusDemenz Brand Colors – sanfte, edle Palette */
-    --background: 0 0% 100%;
-    --foreground: 240 28% 14%; /* #1A1A2E */
+    /* FokusDemenz – Sand, Weiß und dunkles Lila */
+    --background: 43 100% 99%; /* #FFFDF8 */
+    --foreground: 267 36% 15%; /* #241833 */
 
     --card: 0 0% 100%;
-    --card-foreground: 240 28% 14%;
+    --card-foreground: 267 36% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 28% 14%;
+    --popover-foreground: 267 36% 15%;
 
-    /* Primary: Tiefes Violett #7B2FBE */
-    --primary: 272 60% 47%;
+    /* Primary: dunkles Lila */
+    --primary: 279 57% 34%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Lavendel #F0E8FF */
-    --secondary: 264 100% 96%;
-    --secondary-foreground: 272 60% 47%;
+    /* Secondary: Sand #F5ECDC */
+    --secondary: 38 56% 91%;
+    --secondary-foreground: 267 36% 15%;
 
-    /* Muted */
-    --muted: 260 20% 96%;
-    --muted-foreground: 240 12% 45%;
+    --muted: 40 40% 95%;
+    --muted-foreground: 271 13% 35%; /* #5B4F66 */
 
-    /* Accent: Dunkles Gold #C8960A */
-    --accent: 43 90% 41%;
-    --accent-foreground: 240 28% 14%;
+    /* Accent: dunkles Gold (Text auf hellem Grund) */
+    --accent: 44 81% 33%; /* #9A7410 */
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 260 15% 90%;
-    --input: 260 15% 90%;
-    --ring: 272 60% 47%;
+    --border: 39 42% 86%; /* #EADFCB */
+    --input: 39 42% 86%;
+    --ring: 279 57% 34%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --gold: 43 90% 41%;
-    --gold-light: 47 92% 53%;
-    --purple-light: 264 100% 96%;
-    --purple-dark: 272 64% 34%;
-    --gray: 240 12% 45%;
-    --black: 240 28% 14%;
+    --gold: 44 81% 33%;
+    --gold-light: 45 87% 56%; /* #F0C02E – Buttons */
+    --purple-light: 38 56% 91%;
+    --purple-dark: 266 41% 18%;
+    --gray: 271 13% 35%;
+    --black: 267 36% 15%;
 
-    /* Soft section backgrounds */
-    --section-purple: 40 30% 97%;
-    --footer-bg: 255 25% 18%;
+    --sand: 38 56% 91%; /* #F5ECDC */
+    --aubergine: 266 41% 18%; /* #2B1B40 */
+    --aubergine-soft: 265 39% 24%; /* #3A2656 */
+    --aubergine-foreground: 276 50% 96%; /* #F6F0FA */
+    --whatsapp: 144 69% 32%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    --section-purple: 38 56% 91%;
+    --footer-bg: 269 39% 12%; /* #1D1229 */
+
+    --shadow-photo: 0 30px 60px -30px hsl(var(--aubergine) / 0.45);
   }
 }
 

@@ -1,16 +1,23 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
-
-interface ContactPayload {
-  name: string;
-  email: string;
-  phone?: string;
-  subject: string;
-  message: string;
-}
+import { z } from 'npm:zod@3';
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const TO_EMAIL = 'info@fokusdemenz.at';
 const FROM_EMAIL = 'FokusDemenz <info@fokusdemenz.at>';
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^\+?[\d\s()/-]{6,30}$/;
+
+const Payload = z.object({
+  role: z.string().trim().min(1).max(100),
+  interest: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1).max(100),
+  contact: z.string().trim().max(255).refine(
+    (v) => EMAIL.test(v) || (PHONE.test(v) && v.replace(/\D/g, '').length >= 6),
+    'E-Mail oder Telefonnummer erforderlich',
+  ),
+  message: z.string().trim().min(10).max(2000),
+});
 
 function escapeHtml(str: string): string {
   return str
@@ -21,9 +28,8 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
+const json = (body: unknown, status: number) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -33,32 +39,22 @@ Deno.serve(async (req) => {
   try {
     if (!RESEND_API_KEY) {
       console.error('RESEND_API_KEY is not configured');
-      return new Response(JSON.stringify({ error: 'Email service not configured' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return json({ error: 'Email service not configured' }, 500);
     }
 
-    const body = (await req.json()) as Partial<ContactPayload>;
-    const name = (body.name ?? '').toString().trim();
-    const email = (body.email ?? '').toString().trim();
-    const phone = (body.phone ?? '').toString().trim();
-    const subject = (body.subject ?? '').toString().trim();
-    const message = (body.message ?? '').toString().trim();
-
-    if (!name || name.length > 200 || !isValidEmail(email) || !subject || subject.length > 300 || !message || message.length > 5000) {
-      return new Response(JSON.stringify({ error: 'Ungültige Eingabe' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    const parsed = Payload.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) {
+      return json({ error: 'Ungültige Eingabe', fields: parsed.error.flatten().fieldErrors }, 400);
     }
+    const { role, interest, name, contact, message } = parsed.data;
+    const isEmail = EMAIL.test(contact);
 
     const html = `
       <h2>Neue Kontaktanfrage über fokusdemenz.at</h2>
+      <p><strong>Ich bin:</strong> ${escapeHtml(role)}</p>
+      <p><strong>Interesse an:</strong> ${escapeHtml(interest)}</p>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>E-Mail:</strong> ${escapeHtml(email)}</p>
-      ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ''}
-      <p><strong>Betreff:</strong> ${escapeHtml(subject)}</p>
+      <p><strong>${isEmail ? 'E-Mail' : 'Telefon'}:</strong> ${escapeHtml(contact)}</p>
       <hr />
       <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
     `;
@@ -72,8 +68,8 @@ Deno.serve(async (req) => {
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [TO_EMAIL],
-        reply_to: email,
-        subject: `[Kontakt] ${subject}`,
+        ...(isEmail ? { reply_to: contact } : {}),
+        subject: `[Kontakt] ${interest} – ${name}`.replace(/[\r\n]+/g, ' '),
         html,
       }),
     });
@@ -82,21 +78,12 @@ Deno.serve(async (req) => {
 
     if (!resendRes.ok) {
       console.error('Resend error:', resendRes.status, resendData);
-      return new Response(JSON.stringify({ error: 'Mail konnte nicht gesendet werden', details: resendData }), {
-        status: 502,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return json({ error: 'Mail konnte nicht gesendet werden' }, 502);
     }
 
-    return new Response(JSON.stringify({ success: true, id: resendData.id }), {
-      status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ success: true, id: resendData.id }, 200);
   } catch (err) {
     console.error('send-contact-email error:', err);
-    return new Response(JSON.stringify({ error: 'Server error' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ error: 'Server error' }, 500);
   }
 });

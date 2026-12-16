@@ -60,10 +60,23 @@ export default {
           DEFAULT: "hsl(var(--gold))",
           light: "hsl(var(--gold-light))",
         },
+        sand: "hsl(var(--sand))",
+        aubergine: {
+          DEFAULT: "hsl(var(--aubergine))",
+          soft: "hsl(var(--aubergine-soft))",
+          foreground: "hsl(var(--aubergine-foreground))",
+        },
+        whatsapp: {
+          DEFAULT: "hsl(var(--whatsapp))",
+          foreground: "hsl(var(--whatsapp-foreground))",
+        },
         purple: {
           light: "hsl(var(--purple-light))",
           dark: "hsl(var(--purple-dark))",
         },
+      },
+      boxShadow: {
+        photo: "var(--shadow-photo)",
       },
       borderRadius: {
         lg: "var(--radius)",

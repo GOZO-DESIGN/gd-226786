@@ -1,110 +1,59 @@
-import { Mail, MessageCircle } from "lucide-react";
+import { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { asset, SOCIAL_LINKS, WHATSAPP_CHANNEL_URL } from "@/lib/links";
 
-const quickLinks = [
-  { label: "Für Angehörige", href: "/fuer-angehoerige", isRoute: true },
-  { label: "Begleitprogramm", href: "/24h-betreuung", isRoute: true },
-  { label: "Angebot", href: "/demenz-schulungen", isRoute: true },
-  { label: "Über mich", href: "/ueber-mich", isRoute: true },
-  { label: "Videos", href: "/videos", isRoute: true },
-  { label: "FAQ", href: "/faq", isRoute: true },
-];
+const linkCls = "block py-1.5 text-aubergine-foreground hover:underline underline-offset-4";
 
-const legalLinks = [
-  { label: "Impressum", href: "/impressum" },
-  { label: "Datenschutz", href: "/datenschutz" },
-];
+const Col = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div>
+    <h3 className="font-bold text-lg mb-3 text-aubergine-foreground">{title}</h3>
+    {children}
+  </div>
+);
 
-export const Footer = () => {
-  return (
-    <footer className="bg-footer text-white/90" role="contentinfo">
-      <div className="container-narrow mx-auto section-padding">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <blockquote className="text-lg font-display italic text-white/80 mb-4">
-              „Ich übersetze Demenz"
-            </blockquote>
-            <p className="text-white/60 leading-relaxed text-sm">
-              Professionelle Demenzbegleitung im DACH-Raum – online & vor Ort in Österreich.
-            </p>
-          </div>
-
-          {/* Contact Column */}
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Kontakt</h4>
-            <address className="not-italic space-y-3">
-              <div className="text-white/70">Radka Eder</div>
-              <div className="text-white/50 text-sm">Demenztrainerin</div>
-              <a href="mailto:info@fokusdemenz.at" className="flex items-center gap-3 text-white/70 hover:text-white transition-colors">
-                <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-                info@fokusdemenz.at
-              </a>
-              <a href="https://wa.me/436645477490" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/70 hover:text-white transition-colors">
-                <MessageCircle className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
-                WhatsApp-Nachricht
-              </a>
-            </address>
-          </div>
-
-          {/* Angebote Column */}
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Angebote</h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-white/70 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Rechtliches Column */}
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-white">Rechtliches</h4>
-            <ul className="space-y-2">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-white/70 hover:text-white transition-colors text-sm"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+export const Footer = () => (
+  <footer className="bg-footer text-aubergine-foreground/80 px-5 md:px-8 py-14 md:py-20" role="contentinfo">
+    <div className="max-w-6xl mx-auto">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Link to="/" className="flex items-center gap-2.5">
+            <img src={asset("relaunch/logo.png")} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-xl bg-background p-1 object-contain" />
+            <span>
+              <b className="block text-xl font-bold leading-none text-aubergine-foreground">FokusDemenz.at</b>
+              <small className="block text-[0.8rem] mt-0.5">by Radka Eder</small>
+            </span>
+          </Link>
+          <p className="mt-4 leading-relaxed">Pflegewissen für Familien mit 24-Stunden-Betreuung. Mit dem Blick einer Spezialistin für Demenz.</p>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-accent/20">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-white/50 text-sm">
-              © {new Date().getFullYear()} FokusDemenz by Radka Eder. Alle Rechte vorbehalten.
-            </p>
-            <div className="flex items-center gap-6">
-              {legalLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className="text-white/50 hover:text-white/80 text-sm transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <p className="text-center text-white/30 text-sm mt-4">
-            Österreich · Deutschland · Schweiz
-          </p>
-        </div>
+        <Col title="Für Familien">
+          <Link to="/fuer-angehoerige" className={linkCls}>Hilfe bei 24-Stunden-Betreuung</Link>
+          <Link to="/familienseminar" className={linkCls}>Familienseminar</Link>
+          <Link to="/#leitfaden" className={linkCls}>Gratis-Leitfaden</Link>
+          <a href={WHATSAPP_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className={linkCls}>WhatsApp-Kanal</a>
+        </Col>
+
+        <Col title="Für Agenturen">
+          <Link to="/fuer-agenturen" className={linkCls}>Demenzschulungen</Link>
+          <Link to="/fuer-agenturen#programme" className={linkCls}>Angebote</Link>
+          <Link to="/kontakt" className={linkCls}>Erstgespräch</Link>
+        </Col>
+
+        <Col title="Folge mir">
+          {SOCIAL_LINKS.map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{s.label}</a>
+          ))}
+        </Col>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-10 pt-5 border-t border-aubergine-foreground/15 text-sm flex flex-wrap gap-x-2 gap-y-1">
+        <span>© {new Date().getFullYear()} Radka Eder ·</span>
+        <Link to="/impressum" className="text-aubergine-foreground hover:underline">Impressum</Link>
+        <span>·</span>
+        <Link to="/datenschutz" className="text-aubergine-foreground hover:underline">Datenschutz</Link>
+        <span>·</span>
+        <Link to="/kontakt" className="text-aubergine-foreground hover:underline">Kontakt</Link>
+      </div>
+    </div>
+  </footer>
+);
