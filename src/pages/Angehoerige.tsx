@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Compass, GraduationCap, MapPin } from "lucide-react";
 import { Page, Band, Split, Kicker, H1, H2, Lead, P, Btn, Btns, Photo, Card, IconTile, FaqList, faqSchema, LeitfadenSection, KanalSection, GespraechSection, PhoneIcon, FaqItem } from "@/components/site";
 import { CALENDLY_URL } from "@/lib/links";
@@ -14,7 +15,11 @@ const faqs: FaqItem[] = [
   { q: "Was kann ich tun, wenn meine Mutter die Betreuerin ablehnt?", a: "Ablehnung hat fast immer einen Grund: Angst, Scham oder das Gefühl, entmündigt zu werden. Hilfreich sind feste Abläufe, eine ruhige Einführung der Betreuerin über vertraute Dinge und keine Diskussionen darüber, ob Hilfe nötig ist." },
   { q: "Wie unterstütze ich die Betreuungskraft, wenn ich nicht vor Ort bin?", a: "Gib ihr Wissen über deinen Elternteil: Lebensgeschichte, Vorlieben, Abneigungen, Rituale und Lieblingsmusik. Je mehr sie weiß, desto besser kann sie reagieren. Feste Telefonzeiten entlasten euch beide." },
   { q: "Was hilft bei Unruhe in der Nacht?", a: "Ruhige Nächte beginnen am Tag. Bewegung, Tageslicht und Aufgaben, die Freude machen, stabilisieren die innere Uhr. Am Abend hilft ein Ritual, das jeden Tag gleich ist, und in der Nacht ein leises „Ich bin da“ statt langer Erklärungen. Alles Schritt für Schritt im Gratis-Leitfaden." },
-  { q: "Für wen ist das Familienseminar gedacht?", a: "Für Töchter, Söhne und alle in der Familie, deren Mutter oder Vater zuhause mit einer 24-Stunden-Betreuung lebt. Es findet online statt, bis zu 20 Personen können dabei sein, und es kostet 600 €." },
+  {
+    q: "Für wen ist das Familienseminar gedacht?",
+    a: "Für Töchter, Söhne und alle in der Familie, deren Mutter oder Vater zuhause mit einer 24-Stunden-Betreuung lebt. Es findet online statt, bis zu 20 Personen können dabei sein, und es kostet 600 €. Mehr zum Familienseminar",
+    node: <>Für Töchter, Söhne und alle in der Familie, deren Mutter oder Vater zuhause mit einer 24-Stunden-Betreuung lebt. Es findet online statt, bis zu 20 Personen können dabei sein, und es kostet 600 €. <Link to="/familienseminar" className="text-primary font-semibold underline underline-offset-2">Mehr zum Familienseminar</Link></>,
+  },
 ];
 
 const Angehoerige = () => (
@@ -53,17 +58,21 @@ const Angehoerige = () => (
       </div>
     </Band>
 
-    <Band tone="dark">
-      <div className="max-w-3xl">
-        <Kicker dark>Mein Spezialgebiet</Kicker>
-        <H2>Und wenn Demenz dazukommt, weiß ich, was anders ist</H2>
-        <P className="text-aubergine-foreground/85">Bei Demenz funktioniert vieles anders: die Körperpflege, das Essen, der Schlaf, sogar die Begutachtung für das Pflegegeld. Weil Demenz mein Spezialgebiet ist, zeige ich dir bei jedem Thema auch, worauf ihr dann achten müsst.</P>
-        <P className="text-aubergine-foreground/85">So bekommst du Pflegewissen und Demenzwissen aus einer Hand. Von einer diplomierten Pflegefachkraft, die beides aus der Praxis kennt.</P>
-        <Btns>
-          <Btn to="/familienseminar">Zum Familienseminar</Btn>
-          <Btn to={CALENDLY_URL} variant="ghost">Kostenloses Gespräch</Btn>
-        </Btns>
-      </div>
+    <Band tone="sand">
+      <Split>
+        <div>
+          <Kicker>Mein Spezialgebiet</Kicker>
+          <H2>Und wenn Demenz dazukommt, weiß ich, was anders ist</H2>
+        </div>
+        <div>
+          <P>Bei Demenz funktioniert vieles anders: die Körperpflege, das Essen, der Schlaf, sogar die Begutachtung für das Pflegegeld. Weil Demenz mein Spezialgebiet ist, zeige ich dir bei jedem Thema auch, worauf ihr dann achten müsst.</P>
+          <P>So bekommst du Pflegewissen und Demenzwissen aus einer Hand. Von einer diplomierten Pflegefachkraft, die beides aus der Praxis kennt.</P>
+          <Btns>
+            <Btn to="/familienseminar" variant="ghost">Zum Familienseminar</Btn>
+            <Btn to={CALENDLY_URL} variant="ghost">Kostenloses Gespräch</Btn>
+          </Btns>
+        </div>
+      </Split>
     </Band>
 
     <LeitfadenSection />
@@ -72,7 +81,6 @@ const Angehoerige = () => (
       <Kicker>Häufige Fragen</Kicker>
       <H2>Was Angehörige mich am häufigsten fragen</H2>
       <FaqList items={faqs} />
-      <Btns><Btn to="/familienseminar" variant="lila">Mehr zum Familienseminar</Btn></Btns>
     </Band>
 
     <KanalSection />

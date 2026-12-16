@@ -68,7 +68,7 @@ export const Header = () => {
         <Link to="/" onClick={close} className="flex items-center gap-2.5 shrink-0" aria-label="FokusDemenz – Zur Startseite">
           <img src={asset("relaunch/logo.png")} alt="FokusDemenz Logo" width={48} height={48} className="h-12 w-12 object-contain" />
           <span>
-            <b className="block text-xl font-bold leading-none">FokusDemenz.at</b>
+            <b className="block text-xl font-display font-bold leading-none">FokusDemenz.at</b>
             <small className="block text-[0.8rem] text-muted-foreground mt-0.5">by Radka Eder</small>
           </span>
         </Link>

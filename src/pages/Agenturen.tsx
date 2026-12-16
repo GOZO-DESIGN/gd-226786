@@ -76,13 +76,17 @@ const Agenturen = () => (
     </Band>
 
     <Band>
-      <div className="max-w-3xl">
-        <Kicker>Das Problem</Kicker>
-        <H2>Wenn eine Kraft unsicher ist, wackelt der ganze Einsatz</H2>
-        <P>Ihre Kräfte stehen täglich vor Situationen, für die nicht jede ausgebildet ist: eine PEG-Sonde, eine Wunde, ein Blutzucker, der entgleist, ein Klient mit Demenz, der sich nicht waschen lassen will.</P>
-        <P>Fehlt das Wissen, folgen Fehler, Konflikte mit der Familie, Krisenanrufe in Ihrem Büro und im schlimmsten Fall der Abbruch. Für Sie heißt das Neuvermittlung und unzufriedene Kundinnen und Kunden.</P>
-        <P><b>Gut geschulte Kräfte arbeiten sicherer, bleiben länger und machen Familien zufrieden.</b></P>
-      </div>
+      <Split>
+        <div>
+          <Kicker>Das Problem</Kicker>
+          <H2>Wenn eine Kraft unsicher ist, wackelt der ganze Einsatz</H2>
+        </div>
+        <div>
+          <P>Ihre Kräfte stehen täglich vor Situationen, für die nicht jede ausgebildet ist: eine PEG-Sonde, eine Wunde, ein Blutzucker, der entgleist, ein Klient mit Demenz, der sich nicht waschen lassen will.</P>
+          <P>Fehlt das Wissen, folgen Fehler, Konflikte mit der Familie, Krisenanrufe in Ihrem Büro und im schlimmsten Fall der Abbruch. Für Sie heißt das Neuvermittlung und unzufriedene Kundinnen und Kunden.</P>
+          <P><b>Gut geschulte Kräfte arbeiten sicherer, bleiben länger und machen Familien zufrieden.</b></P>
+        </div>
+      </Split>
     </Band>
 
     <Band tone="sand" id="themen">
@@ -208,10 +212,10 @@ const Agenturen = () => (
     </Band>
 
     <Band tone="sand">
-      <div className="max-w-3xl">
+      <div className="max-w-3xl mx-auto text-center">
         <H2>Sie führen ein größeres Unternehmen ohne Pflegebezug?</H2>
-        <P>Für Unternehmen gibt es eine eigene Website mit Angeboten, die auf Ihre Situation zugeschnitten sind.</P>
-        <Btns className="mt-2"><Btn to={COMPANY_SITE_URL} variant="lila">Zu den Angeboten für Unternehmen</Btn></Btns>
+        <P className="mx-auto">Für Unternehmen gibt es eine eigene Website mit Angeboten, die auf Ihre Situation zugeschnitten sind.</P>
+        <Btns className="mt-2 justify-center"><Btn to={COMPANY_SITE_URL} variant="ghost">Zu den Angeboten für Unternehmen</Btn></Btns>
         <p className="text-muted-foreground mt-8">
           Sie suchen Unterstützung für Ihre eigene Familie?{" "}
           <Link to="/fuer-angehoerige" className="text-primary font-semibold underline underline-offset-2">Zum Bereich für Familien</Link>

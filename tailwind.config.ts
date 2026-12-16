@@ -20,7 +20,7 @@ export default {
     extend: {
       fontFamily: {
         display: ["Quicksand", "sans-serif"],
-        sans: ["Quicksand", "sans-serif"],
+        sans: ["Nunito", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

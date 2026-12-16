@@ -80,12 +80,12 @@ const UeberMich = () => (
           <Kicker>Für Familien</Kicker>
           <h3 className="text-2xl font-bold leading-tight mb-2">Pflegewissen, Leitfaden und Familienseminar</h3>
           <p className="text-muted-foreground leading-relaxed mb-6">Für Töchter und Söhne, deren Eltern mit 24-Stunden-Betreuung zuhause leben.</p>
-          <Btn to="/fuer-angehoerige" className="mt-auto self-start">Zum Bereich für Familien</Btn>
+          <Btn to="/fuer-angehoerige" variant="ghost" className="mt-auto self-start">Zum Bereich für Familien</Btn>
         </Card>
-        <Card dark className="md:p-9 text-aubergine-foreground bg-aubergine">
-          <Kicker dark>Für Agenturen</Kicker>
+        <Card className="md:p-9">
+          <Kicker>Für Agenturen</Kicker>
           <h3 className="text-2xl font-bold leading-tight mb-2">Fortbildungen für Betreuungs- und Pflegekräfte</h3>
-          <p className="text-aubergine-foreground/85 leading-relaxed mb-6">Das ganze Pflege-ABC online, Themen nach Wunsch, mit festen Fragerunden.</p>
+          <p className="text-muted-foreground leading-relaxed mb-6">Das ganze Pflege-ABC online, Themen nach Wunsch, mit festen Fragerunden.</p>
           <Btn to="/fuer-agenturen" variant="ghost" className="mt-auto self-start">Zum Bereich für Agenturen</Btn>
         </Card>
       </div>

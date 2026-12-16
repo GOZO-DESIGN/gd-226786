@@ -19,7 +19,7 @@ export const Footer = () => (
           <Link to="/" className="flex items-center gap-2.5">
             <img src={asset("relaunch/logo.png")} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-xl bg-background p-1 object-contain" />
             <span>
-              <b className="block text-xl font-bold leading-none text-aubergine-foreground">FokusDemenz.at</b>
+              <b className="block text-xl font-display font-bold leading-none text-aubergine-foreground">FokusDemenz.at</b>
               <small className="block text-[0.8rem] mt-0.5">by Radka Eder</small>
             </span>
           </Link>

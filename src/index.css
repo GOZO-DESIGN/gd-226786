@@ -42,7 +42,7 @@
 
     /* Custom tokens */
     --gold: 44 81% 33%;
-    --gold-light: 45 87% 56%; /* #F0C02E – Buttons */
+    --gold-light: 45.154639 86.607143% 56.078431%; /* #F0C02E – Buttons */
     --purple-light: 38 56% 91%;
     --purple-dark: 266 41% 18%;
     --gray: 271 13% 35%;
@@ -73,7 +73,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Quicksand', sans-serif;
+    font-family: 'Nunito', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -75,7 +75,7 @@ const btnVariant: Record<BtnVariant, string> = {
 
 export const Btn = ({ to, variant = "gold", icon, className, children }: { to: string; variant?: BtnVariant; icon?: ReactNode; className?: string; children: ReactNode }) => {
   const cls = cn(
-    "inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3 rounded-full font-bold text-base text-center border-2 border-transparent transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0",
+    "inline-flex items-center justify-center gap-2.5 min-h-[50px] px-6 py-3 rounded-full font-display font-bold text-base text-center border-2 border-transparent transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0",
     btnVariant[variant],
     className,
   );
@@ -174,7 +174,7 @@ export const LeitfadenSection = () => (
             </div>
           ))}
         </div>
-        <Btns className="mt-2"><Btn to={LEITFADEN_SIGNUP_URL} variant="lila">Leitfaden kostenlos holen</Btn></Btns>
+        <Btns className="mt-2"><Btn to={LEITFADEN_SIGNUP_URL}>Leitfaden kostenlos holen</Btn></Btns>
         <p className="text-[0.95rem] text-muted-foreground mt-4">27 Seiten als PDF, mit Tag-Nacht-Kompass und Abendplan zum Ausdrucken.</p>
       </div>
     </Split>
@@ -227,7 +227,7 @@ export const GespraechSection = () => (
           ))}
         </div>
         <Btns className="mt-2">
-          <Btn to={CALENDLY_URL} icon={<PhoneIcon />}>Termin aussuchen, ich rufe dich an</Btn>
+          <Btn to={CALENDLY_URL} variant="lila" icon={<PhoneIcon />}>Termin aussuchen, ich rufe dich an</Btn>
           <Btn to={WHATSAPP_CHAT_URL} variant="ghost" icon={<WaIcon />}>Lieber per WhatsApp schreiben</Btn>
         </Btns>
       </div>

@@ -58,13 +58,17 @@ const Familienseminar = () => (
     </Band>
 
     <Band>
-      <div className="max-w-3xl">
-        <Kicker>Kennt ihr das?</Kicker>
-        <H2>Jeder in der Familie weiß etwas anderes. Und keiner das Ganze.</H2>
-        <P>Deine Schwester telefoniert mit der Betreuerin, dein Bruder kümmert sich um das Geld, und du liest nachts im Internet über Pflegegeld. Jeder gibt sein Bestes. Trotzdem fühlt es sich an, als würdet ihr nebeneinander her arbeiten.</P>
-        <P>Die Betreuungskraft bekommt drei verschiedene Anweisungen. Wichtige Fragen bleiben liegen. Und die Sorge um Mutter oder Vater wird nicht kleiner.</P>
-        <P><b>Im Familienseminar bekommt ihr alle denselben Stand.</b> Von einer Pflegefachkraft, die eure Situation aus über 15 Jahren Praxis kennt.</P>
-      </div>
+      <Split>
+        <div>
+          <Kicker>Kennt ihr das?</Kicker>
+          <H2>Jeder in der Familie weiß etwas anderes. Und keiner das Ganze.</H2>
+        </div>
+        <div>
+          <P>Deine Schwester telefoniert mit der Betreuerin, dein Bruder kümmert sich um das Geld, und du liest nachts im Internet über Pflegegeld. Jeder gibt sein Bestes. Trotzdem fühlt es sich an, als würdet ihr nebeneinander her arbeiten.</P>
+          <P>Die Betreuungskraft bekommt drei verschiedene Anweisungen. Wichtige Fragen bleiben liegen. Und die Sorge um Mutter oder Vater wird nicht kleiner.</P>
+          <P><b>Im Familienseminar bekommt ihr alle denselben Stand.</b> Von einer Pflegefachkraft, die eure Situation aus über 15 Jahren Praxis kennt.</P>
+        </div>
+      </Split>
     </Band>
 
     <Band tone="sand">
@@ -94,19 +98,18 @@ const Familienseminar = () => (
             "Ihr entscheidet gemeinsam, mit einem Plan, den alle kennen.",
             "Die Betreuungskraft bekommt klare Absprachen statt widersprüchlicher Anweisungen.",
           ]} />
+          <dl className="grid gap-3 sm:grid-cols-2 mt-8">
+            {facts.map(([k, v]) => (
+              <div key={k} className="bg-card border border-border rounded-2xl p-4">
+                <dt className="text-sm font-bold text-muted-foreground mb-1">{k}</dt>
+                <dd className="text-lg font-bold">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <P className="mt-8 text-[0.95rem] text-muted-foreground">Das Familienseminar gehört ganz euch: zugeschnitten auf eure Familie, nur ihr seid dabei. Ihr braucht mehr Zeit oder habt besondere Themen? Ich mache euch gern ein individuelles Angebot.</P>
+          <P className="text-[0.95rem] text-muted-foreground">Lieber erst in einer offenen Runde mit anderen Angehörigen dabei sein? Die Termine für offene Seminare kündige ich im <KanalLink /> an. Wer ihn abonniert, ist zu besonderen Konditionen dabei.</P>
         </div>
       </div>
-
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mt-10">
-        {facts.map(([k, v]) => (
-          <div key={k} className="bg-card border border-border rounded-2xl p-4">
-            <dt className="text-sm font-bold text-muted-foreground mb-1">{k}</dt>
-            <dd className="text-lg font-bold">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <P className="mt-8">Das Familienseminar gehört ganz euch: zugeschnitten auf eure Familie, nur ihr seid dabei. Ihr braucht mehr Zeit oder habt besondere Themen? Ich mache euch gern ein individuelles Angebot.</P>
-      <P className="text-muted-foreground">Lieber erst in einer offenen Runde mit anderen Angehörigen dabei sein? Die Termine für offene Seminare kündige ich im <KanalLink /> an. Wer ihn abonniert, ist zu besonderen Konditionen dabei.</P>
     </Band>
 
     <Band>
@@ -124,7 +127,7 @@ const Familienseminar = () => (
     </Band>
 
     <Band tone="sand">
-      <Split>
+      <Split reverse>
         <Photo src="radka-fenster.webp" alt="Radka Eder, Pflegeexpertin und Leiterin des Familienseminars" ratio="aspect-[4/4.6]" className="max-w-md w-full mx-auto" width={900} height={1350} />
         <div>
           <Kicker>Wer das Seminar leitet</Kicker>

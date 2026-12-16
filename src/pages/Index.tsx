@@ -128,14 +128,14 @@ const Index = () => (
           <h3 className="text-xl font-bold mb-2">Familienseminar</h3>
           <p className="text-muted-foreground leading-relaxed mb-3">Alle in der Familie bekommen denselben Wissensstand. Eure Fragen bestimmen das Programm, vom Pflegegeld bis zur Demenz.</p>
           <p className="font-semibold text-[0.95rem] mb-5">Online · 3 Stunden · bis 20 Personen · 600 €</p>
-          <Btn to="/familienseminar" variant="lila" className="mt-auto self-start">Zum Familienseminar</Btn>
+          <Btn to="/familienseminar" variant="ghost" className="mt-auto self-start">Zum Familienseminar</Btn>
         </Card>
         <Card>
           <IconTile><MessageCircle /></IconTile>
           <h3 className="text-xl font-bold mb-2">WhatsApp-Kanal</h3>
           <p className="text-muted-foreground leading-relaxed mb-3">Kurze Impulse für die Pflege zuhause, Einladungen zu Webinaren und offene Seminare zu besonderen Konditionen.</p>
           <p className="font-semibold text-[0.95rem] mb-5">Kostenlos · jederzeit abbestellbar</p>
-          <Btn to={WHATSAPP_CHANNEL_URL} variant="wa" className="mt-auto self-start">Kanal abonnieren</Btn>
+          <Btn to={WHATSAPP_CHANNEL_URL} variant="ghost" className="mt-auto self-start">Kanal abonnieren</Btn>
         </Card>
       </div>
     </Band>
