@@ -1,0 +1,11 @@
+import{c as r,A as n,D as i,v as c,j as e,x as o,y as l,E as s,p as d,z as x}from"./index-crpU7kos.js";/**
+ * @license lucide-react v0.462.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=r("ArrowLeft",[["path",{d:"m12 19-7-7 7-7",key:"1l729n"}],["path",{d:"M19 12H5",key:"x3x0zl"}]]);/**
+ * @license lucide-react v0.462.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const u=r("House",[["path",{d:"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8",key:"5wwlr5"}],["path",{d:"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",key:"1d0kgt"}]]),p=()=>{const t=n(),a=i();return c.useEffect(()=>{console.error("404 Error: User attempted to access non-existent route:",t.pathname)},[t.pathname]),e.jsxs("div",{className:"min-h-screen flex flex-col bg-background",children:[e.jsx(o,{title:"Seite nicht gefunden",description:"Die gesuchte Seite wurde nicht gefunden.",noindex:!0}),e.jsx(l,{}),e.jsx("main",{className:"flex-1 flex items-center justify-center section-padding pt-32",children:e.jsxs("div",{className:"text-center max-w-md mx-auto",children:[e.jsx("p",{className:"text-6xl font-display font-bold text-accent mb-4","aria-hidden":"true",children:"404"}),e.jsx("h1",{className:"font-display text-2xl md:text-3xl font-bold text-primary mb-4",children:"Seite nicht gefunden"}),e.jsx("p",{className:"text-muted-foreground mb-8 leading-relaxed",children:"Die gesuchte Seite existiert leider nicht oder wurde verschoben. Kehren Sie zur Startseite zurück."}),e.jsxs("div",{className:"flex flex-col sm:flex-row gap-3 justify-center",children:[e.jsx(s,{asChild:!0,className:"bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 min-h-[48px]",children:e.jsxs(d,{to:"/",children:[e.jsx(u,{className:"h-4 w-4 mr-2"}),"Zur Startseite"]})}),e.jsxs(s,{variant:"outline",className:"border-primary text-primary rounded-full px-6 min-h-[48px]",onClick:()=>a(-1),children:[e.jsx(m,{className:"h-4 w-4 mr-2"}),"Zurück"]})]})]})}),e.jsx(x,{})]})};export{p as default};
