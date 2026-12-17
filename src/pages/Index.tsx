@@ -67,7 +67,7 @@ const Index = () => (
         </div>
         <div className="grid gap-3.5">
           {calls.map((c, i) => (
-            <div key={c.from} className={`bg-card border border-border px-5 py-4 max-w-[420px] w-full text-lg font-semibold leading-snug ${i % 2 === 1 ? "ml-auto rounded-[22px_22px_6px_22px] bg-sand" : "rounded-[22px_22px_22px_6px]"}`}>
+            <div key={c.from} className={`bg-card border border-border px-5 py-4 max-w-[420px] w-full text-lg font-semibold leading-snug ${i % 2 === 1 ? "ml-auto rounded-[22px_22px_6px_22px]" : "rounded-[22px_22px_22px_6px]"}`}>
               {c.text}
               <small className="block text-sm font-normal text-muted-foreground mt-1.5">{c.from}</small>
             </div>
@@ -165,7 +165,7 @@ const Index = () => (
           <Kicker>Für Agenturen</Kicker>
           <H2>Fortbildungen für Betreuungs- und Pflegekräfte</H2>
           <P>Für 24-Stunden-Agenturen und Pflegepersonalagenturen: Online-Fortbildungen vom Pflege-ABC bis zur Palliativversorgung, mit Themen nach Ihrem Bedarf und festen Fragerunden. Material bei Bedarf in der Sprache Ihrer Kräfte.</P>
-          <Btns><Btn to="/fuer-agenturen" variant="lila">Zum Bereich für Agenturen</Btn></Btns>
+          <Btns><Btn to="/fuer-agenturen" variant="ghost">Zum Bereich für Agenturen</Btn></Btns>
         </div>
       </Split>
     </Band>

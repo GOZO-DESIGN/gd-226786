@@ -71,7 +71,7 @@ const Kontakt = () => {
             <H1>Der erste Schritt ist ein Gespräch</H1>
             <Lead>Such dir einen Termin aus, ich rufe dich an. Oder schreib mir, wie es dir am liebsten ist. Ich melde mich persönlich bei dir.</Lead>
             <Btns>
-              <Btn to={CALENDLY_URL} icon={<PhoneIcon />}>Termin aussuchen, ich rufe dich an</Btn>
+              <Btn to={CALENDLY_URL} variant="lila" icon={<PhoneIcon />}>Termin aussuchen, ich rufe dich an</Btn>
               <Btn to={WHATSAPP_CHAT_URL} variant="wa" icon={<WaIcon />}>WhatsApp schreiben</Btn>
             </Btns>
             <p className="mt-6 flex items-center gap-2 text-lg">

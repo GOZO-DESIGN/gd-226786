@@ -7,56 +7,63 @@
 @layer base {
   :root {
     /* FokusDemenz – Sand, Weiß und dunkles Lila */
-    --background: 43 100% 99%; /* #FFFDF8 */
-    --foreground: 267 36% 15%; /* #241833 */
+    --background: 42.857142857 100.000000000% 98.627450980%; /* #FFFDF8 */
+    --foreground: 266.666666667 36.000000000% 14.705882353%; /* #241833 */
 
     --card: 0 0% 100%;
-    --card-foreground: 267 36% 15%;
+    --card-foreground: 266.666666667 36.000000000% 14.705882353%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 267 36% 15%;
+    --popover-foreground: 266.666666667 36.000000000% 14.705882353%;
 
-    /* Primary: dunkles Lila */
-    --primary: 279 57% 34%;
+    /* Lila für Links und Buttons – exakt aus der ZIP */
+    --primary: 281.304347826 61.607142857% 43.921568627%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary: Sand #F5ECDC */
-    --secondary: 38 56% 91%;
-    --secondary-foreground: 267 36% 15%;
+    --secondary: 38.400000000 55.555555556% 91.176470588%;
+    --secondary-foreground: 266.666666667 36.000000000% 14.705882353%;
 
     --muted: 40 40% 95%;
-    --muted-foreground: 271 13% 35%; /* #5B4F66 */
+    --muted-foreground: 271.304347826 12.707182320% 35.490196078%; /* #5B4F66 */
 
     /* Accent: dunkles Gold (Text auf hellem Grund) */
-    --accent: 44 81% 33%; /* #9A7410 */
+    --accent: 43.478260870 81.176470588% 33.333333333%; /* #9A7410 */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 39 42% 86%; /* #EADFCB */
-    --input: 39 42% 86%;
-    --ring: 279 57% 34%;
+    --border: 38.709677419 42.465753425% 85.686274510%; /* #EADFCB */
+    --input: 38.709677419 42.465753425% 85.686274510%;
+    --ring: 281.304347826 61.607142857% 43.921568627%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
-    --gold: 44 81% 33%;
-    --gold-light: 45.154639 86.607143% 56.078431%; /* #F0C02E – Buttons */
-    --purple-light: 38 56% 91%;
-    --purple-dark: 266 41% 18%;
-    --gray: 271 13% 35%;
-    --black: 267 36% 15%;
+    --gold: 43.478260870 81.176470588% 33.333333333%;
+    --gold-light: 45.154639175 86.607142857% 56.078431373%; /* #F0C02E – Buttons */
+    --purple-light: 38.400000000 55.555555556% 91.176470588%;
+    --purple-dark: 265.945945946 40.659340659% 17.843137255%;
+    --gray: 271.304347826 12.707182320% 35.490196078%;
+    --black: 266.666666667 36.000000000% 14.705882353%;
 
-    --sand: 38 56% 91%; /* #F5ECDC */
-    --aubergine: 266 41% 18%; /* #2B1B40 */
-    --aubergine-soft: 265 39% 24%; /* #3A2656 */
-    --aubergine-foreground: 276 50% 96%; /* #F6F0FA */
-    --whatsapp: 144 69% 32%;
+    --sand: 38.400000000 55.555555556% 91.176470588%; /* #F5ECDC */
+    --aubergine: 265.945945946 40.659340659% 17.843137255%; /* #2B1B40 */
+    --aubergine-soft: 265.000000000 38.709677419% 24.313725490%; /* #3A2656 */
+    --aubergine-foreground: 276.000000000 50.000000000% 96.078431373%; /* #F6F0FA */
+    --whatsapp: 143.649635036 68.844221106% 39.019607843%;
     --whatsapp-foreground: 0 0% 100%;
 
-    --section-purple: 38 56% 91%;
-    --footer-bg: 269 39% 12%; /* #1D1229 */
+    --section-purple: 38.400000000 55.555555556% 91.176470588%;
+    --footer-bg: 268.695652174 38.983050847% 11.568627451%; /* #1D1229 */
+
+    --aubergine-credential: 39.000000000 52.631578947% 92.549019608%; /* #F6EFE2 */
+    --aubergine-muted: 270.000000000 31.707317073% 83.921568627%; /* #D6C9E3 */
+    --aubergine-border: 266.400000000 32.467532468% 30.196078431%; /* #4A3466 */
+    --aubergine-quote: 280.000000000 69.230769231% 87.254901961%; /* #E6C8F5 */
+    --footer-muted: 269.032258065 24.409448819% 75.098039216%; /* #BFB0CF */
+    --footer-border: 267.567567568 30.578512397% 23.725490196%; /* #3B2A4F */
 
     --shadow-photo: 0 30px 60px -30px hsl(var(--aubergine) / 0.45);
   }
@@ -68,6 +75,7 @@
   }
 
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 

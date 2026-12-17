@@ -58,7 +58,7 @@ export const H2 = ({ className, children }: { className?: string; children: Reac
   <h2 className={cn("text-[1.75rem] leading-tight md:text-4xl md:leading-[1.15] font-bold mb-5 text-balance", className)}>{children}</h2>
 );
 export const Lead = ({ dark, children }: { dark?: boolean; children: ReactNode }) => (
-  <p className={cn("text-lg md:text-xl leading-relaxed max-w-[60ch]", dark ? "text-aubergine-foreground/85" : "text-muted-foreground")}>{children}</p>
+  <p className={cn("text-lg md:text-xl leading-relaxed max-w-[60ch]", dark ? "text-aubergine-muted" : "text-muted-foreground")}>{children}</p>
 );
 export const P = ({ className, children }: { className?: string; children: ReactNode }) => (
   <p className={cn("text-[1.05rem] leading-relaxed max-w-[62ch] mb-4", className)}>{children}</p>
@@ -98,7 +98,7 @@ export const WaIcon = () => <MessageCircle className="h-5 w-5 shrink-0" aria-hid
 export const Chips = ({ items, dark }: { items: string[]; dark?: boolean }) => (
   <ul className="flex flex-wrap gap-2 mt-6">
     {items.map((c) => (
-      <li key={c} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold border", dark ? "bg-aubergine-soft border-aubergine-foreground/15" : "bg-card border-border")}>{c}</li>
+      <li key={c} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold border", dark ? "bg-white/[0.08] border-white/[0.22] text-aubergine-credential" : "bg-card border-border")}>{c}</li>
     ))}
   </ul>
 );
@@ -113,7 +113,7 @@ export const Ticks = ({ items, dark, cols = 1 }: { items: ReactNode[]; dark?: bo
   <ul className={cn("grid gap-x-8 gap-y-3 my-6", cols === 2 && "sm:grid-cols-2")}>
     {items.map((it, i) => (
       <li key={i} className="flex gap-3 text-[1.05rem] leading-relaxed">
-        <Check className={cn("h-5 w-5 mt-1 shrink-0", dark ? "text-gold-light" : "text-accent")} strokeWidth={3} aria-hidden="true" />
+        <Check className="h-5 w-5 mt-1 shrink-0 text-gold-light" strokeWidth={3} aria-hidden="true" />
         <span>{it}</span>
       </li>
     ))}
@@ -121,7 +121,11 @@ export const Ticks = ({ items, dark, cols = 1 }: { items: ReactNode[]; dark?: bo
 );
 
 export const Card = ({ dark, className, children }: { dark?: boolean; className?: string; children: ReactNode }) => (
-  <div className={cn("rounded-3xl border p-6 md:p-7 flex flex-col", dark ? "bg-aubergine-soft border-aubergine-foreground/15" : "bg-card border-border", className)}>{children}</div>
+  <div className={cn("rounded-3xl border p-6 md:p-7 flex flex-col", dark ? "bg-aubergine-soft border-aubergine-border" : "bg-card border-border", className)}>{children}</div>
+);
+
+export const Tag = ({ children }: { children: ReactNode }) => (
+  <span className="inline-block bg-sand text-primary font-bold text-[13px] rounded-full px-3 py-1 mb-2.5">{children}</span>
 );
 
 export const IconTile = ({ children }: { children: ReactNode }) => (
@@ -129,7 +133,7 @@ export const IconTile = ({ children }: { children: ReactNode }) => (
 );
 
 export const Quote = ({ dark, children }: { dark?: boolean; children: ReactNode }) => (
-  <blockquote className={cn("my-7 pl-5 border-l-4 border-gold-light text-xl md:text-2xl font-bold leading-snug", dark ? "text-aubergine-foreground" : "text-primary")}>{children}</blockquote>
+  <blockquote className={cn("my-7 pl-5 border-l-4 border-gold-light text-xl md:text-2xl font-bold leading-snug", dark ? "text-aubergine-quote" : "text-primary")}>{children}</blockquote>
 );
 
 /* ---------- FAQ ---------- */
@@ -140,7 +144,7 @@ export const FaqList = ({ items }: { items: FaqItem[] }) => (
   <Accordion type="single" collapsible className="max-w-3xl">
     {items.map((f, i) => (
       <AccordionItem key={f.q} value={`f${i}`} className="bg-card border border-border rounded-2xl px-5 md:px-6 mb-3">
-        <AccordionTrigger className="text-left text-lg font-bold py-5 hover:no-underline">{f.q}</AccordionTrigger>
+        <AccordionTrigger className="text-left text-lg font-bold py-5 hover:no-underline [&>svg]:text-primary">{f.q}</AccordionTrigger>
         <AccordionContent className="text-base leading-relaxed text-muted-foreground pb-5">{f.node ?? f.a}</AccordionContent>
       </AccordionItem>
     ))}
@@ -187,7 +191,7 @@ export const KanalSection = () => (
       <div>
         <Kicker dark>WhatsApp-Kanal Fokus Demenz</Kicker>
         <H2>Pflegewissen direkt auf dein Handy</H2>
-        <P className="text-aubergine-foreground/85">Abonniere meinen kostenlosen Kanal. Hier erfährst du als Erste oder Erster, wann das nächste offene Seminar stattfindet, und bist als Abonnentin oder Abonnent zu besonderen Konditionen dabei.</P>
+        <P className="text-aubergine-muted">Abonniere meinen kostenlosen Kanal. Hier erfährst du als Erste oder Erster, wann das nächste offene Seminar stattfindet, und bist als Abonnentin oder Abonnent zu besonderen Konditionen dabei.</P>
         <Ticks dark cols={2} items={[
           "Kurze Impulse für die Pflege zuhause, auch bei Demenz",
           "Einladungen zu kostenlosen Webinaren",
@@ -195,7 +199,7 @@ export const KanalSection = () => (
           "Neue Angebote, bevor sie anderswo stehen",
         ]} />
         <Btns className="mt-2"><Btn to={WHATSAPP_CHANNEL_URL} variant="wa" icon={<WaIcon />}>Kanal kostenlos abonnieren</Btn></Btns>
-        <p className="text-[0.95rem] text-aubergine-foreground/75 mt-4">Kostenlos, jederzeit abbestellbar. Deine Telefonnummer bleibt für andere unsichtbar.</p>
+        <p className="text-[0.95rem] text-aubergine-muted mt-4">Kostenlos, jederzeit abbestellbar. Deine Telefonnummer bleibt für andere unsichtbar.</p>
       </div>
       <div className="hidden md:block bg-card text-card-foreground p-4 rounded-3xl w-48 text-center text-sm">
         <img src={asset("relaunch/qr-kanal.svg")} alt="QR-Code zum WhatsApp-Kanal" width={160} height={160} loading="lazy" className="w-full h-auto" />

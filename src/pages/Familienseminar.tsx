@@ -117,7 +117,7 @@ const Familienseminar = () => (
       <H2>In drei Schritten zu eurem Familienseminar</H2>
       <div className="grid gap-5 md:grid-cols-3 mt-8">
         {schritte.map(([t, d]) => (
-          <Card key={t} className="bg-sand border-transparent">
+          <Card key={t}>
             <h3 className="text-xl font-bold leading-tight mb-2">{t}</h3>
             <p className="text-muted-foreground leading-relaxed">{d}</p>
           </Card>

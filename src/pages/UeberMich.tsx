@@ -1,4 +1,4 @@
-import { Page, Band, Split, Kicker, H1, H2, Lead, P, Btn, Chips, Photo, Card, Ticks, Quote } from "@/components/site";
+import { Page, Band, Split, Kicker, Tag, H1, H2, Lead, P, Btn, Chips, Photo, Card, Ticks, Quote } from "@/components/site";
 
 const prinzip = [
   ["Verhalten ist die Sprache", "Was ein Mensch mit Demenz tut, ist eine Mitteilung."],
@@ -67,7 +67,7 @@ const UeberMich = () => (
       <H2>Das Dolmetscher-Prinzip</H2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-8">
         {prinzip.map(([t, d], i) => (
-          <Card key={t} className="bg-sand border-transparent">
+          <Card key={t}>
             <span className="text-3xl font-bold text-accent mb-3" aria-hidden="true">{i + 1}</span>
             <h3 className="text-xl font-bold leading-tight mb-2">{t}</h3>
             <p className="text-muted-foreground leading-relaxed">{d}</p>
@@ -77,13 +77,13 @@ const UeberMich = () => (
 
       <div className="grid gap-5 md:grid-cols-2 mt-12">
         <Card className="md:p-9">
-          <Kicker>Für Familien</Kicker>
+          <Tag>Für Familien</Tag>
           <h3 className="text-2xl font-bold leading-tight mb-2">Pflegewissen, Leitfaden und Familienseminar</h3>
           <p className="text-muted-foreground leading-relaxed mb-6">Für Töchter und Söhne, deren Eltern mit 24-Stunden-Betreuung zuhause leben.</p>
           <Btn to="/fuer-angehoerige" variant="ghost" className="mt-auto self-start">Zum Bereich für Familien</Btn>
         </Card>
         <Card className="md:p-9">
-          <Kicker>Für Agenturen</Kicker>
+          <Tag>Für Agenturen</Tag>
           <h3 className="text-2xl font-bold leading-tight mb-2">Fortbildungen für Betreuungs- und Pflegekräfte</h3>
           <p className="text-muted-foreground leading-relaxed mb-6">Das ganze Pflege-ABC online, Themen nach Wunsch, mit festen Fragerunden.</p>
           <Btn to="/fuer-agenturen" variant="ghost" className="mt-auto self-start">Zum Bereich für Agenturen</Btn>

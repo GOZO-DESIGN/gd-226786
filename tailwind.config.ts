@@ -65,6 +65,14 @@ export default {
           DEFAULT: "hsl(var(--aubergine))",
           soft: "hsl(var(--aubergine-soft))",
           foreground: "hsl(var(--aubergine-foreground))",
+          muted: "hsl(var(--aubergine-muted))",
+          credential: "hsl(var(--aubergine-credential))",
+          border: "hsl(var(--aubergine-border))",
+          quote: "hsl(var(--aubergine-quote))",
+        },
+        footer: {
+          muted: "hsl(var(--footer-muted))",
+          border: "hsl(var(--footer-border))",
         },
         whatsapp: {
           DEFAULT: "hsl(var(--whatsapp))",

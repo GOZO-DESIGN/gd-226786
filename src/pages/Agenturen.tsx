@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { HeartPulse, Utensils, Droplet, Bandage, HeartHandshake, Puzzle, Brain, Sparkles, Laptop, MessagesSquare, Languages, FileCheck } from "lucide-react";
-import { Page, Band, Split, Kicker, H1, H2, Lead, P, Btn, Btns, Chips, Photo, Card, IconTile, Ticks, FaqList, faqSchema, PhoneIcon, FaqItem } from "@/components/site";
+import { Page, Band, Split, Kicker, Tag, H1, H2, Lead, P, Btn, Btns, Chips, Photo, Card, IconTile, Ticks, FaqList, faqSchema, PhoneIcon, FaqItem } from "@/components/site";
 import { CALENDLY_URL, COMPANY_SITE_URL } from "@/lib/links";
 
 const themen = [
@@ -44,9 +44,9 @@ const faqs: FaqItem[] = [
 const Programm = ({ id, kicker, name, claim, text, items }: { id: string; kicker: string; name: string; claim: string; text: string; items: string[] }) => (
   <Card className="scroll-mt-28 md:p-9">
     <div id={id} />
-    <Kicker>{kicker}</Kicker>
+    <Tag>{kicker}</Tag>
     <h3 className="text-3xl font-bold mb-2">{name}</h3>
-    <p className="text-lg font-bold text-primary mb-3">{claim}</p>
+    <p className="text-lg font-bold text-muted-foreground mb-3">{claim}</p>
     <p className="text-muted-foreground leading-relaxed">{text}</p>
     <Ticks items={items} />
   </Card>
@@ -178,13 +178,13 @@ const Agenturen = () => (
           items={["Wundmanagement, Diabetes, PEG-Sonde", "Palliativversorgung", "Mit Teilnahmebestätigung zur Dokumentation", "Demenz in jedem Thema"]}
         />
       </div>
-      <p className="mt-6 font-semibold">In beiden Programmen: feste Fragerunden und Themen nach Ihrem Bedarf.</p>
+      <p className="mt-6 font-semibold text-muted-foreground">In beiden Programmen: feste Fragerunden und Themen nach Ihrem Bedarf.</p>
 
       <h3 className="text-2xl font-bold mt-12 mb-5">Drei Formate, für beide Programme</h3>
       <div className="grid gap-5 md:grid-cols-3">
         {formate.map(([k, t, d]) => (
           <Card key={t}>
-            <Kicker>{k}</Kicker>
+            <Tag>{k}</Tag>
             <h3 className="text-xl font-bold leading-tight mb-2">{t}</h3>
             <p className="text-muted-foreground leading-relaxed">{d}</p>
           </Card>
