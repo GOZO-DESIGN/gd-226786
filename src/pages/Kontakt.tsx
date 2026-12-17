@@ -118,7 +118,7 @@ const Kontakt = () => {
               <div className="hidden" aria-hidden="true">
                 <label>Website<input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
               </div>
-              <button type="submit" disabled={sending} className="inline-flex items-center justify-center min-h-[50px] px-6 rounded-full bg-gold-light text-foreground font-display font-bold transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none">
+              <button type="submit" disabled={sending} className="inline-flex items-center justify-center min-h-[50px] px-6 rounded-full bg-gold-light text-button-ink font-display font-bold transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-60 disabled:pointer-events-none">
                 {sending ? "Wird gesendet …" : "Nachricht senden"}
               </button>
             </form>

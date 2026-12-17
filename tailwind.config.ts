@@ -27,6 +27,10 @@ export default {
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
+        button: {
+          ink: "hsl(var(--button-ink))",
+          lila: "hsl(var(--button-lila))",
+        },
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",

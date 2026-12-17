@@ -116,7 +116,7 @@ const Agenturen = () => (
               ["Wundmanagement:", "Was tun, wenn der Verband immer wieder abgenommen wird?"],
               ["Körperpflege:", "Wie gelingt sie, wenn der Klient nicht versteht, was passiert?"],
             ].map(([b, t]) => (
-              <li key={b} className="bg-sand rounded-2xl px-5 py-4 leading-relaxed"><b>{b}</b> {t}</li>
+              <li key={b} className="leading-relaxed"><b>{b}</b> {t}</li>
             ))}
           </ul>
           <P><b>Ihre Kräfte bekommen Pflegewissen und Demenzwissen in einer Fortbildung.</b></P>

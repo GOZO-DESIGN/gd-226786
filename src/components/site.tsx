@@ -67,10 +67,10 @@ export const P = ({ className, children }: { className?: string; children: React
 /* ---------- Buttons ---------- */
 type BtnVariant = "gold" | "wa" | "ghost" | "lila";
 const btnVariant: Record<BtnVariant, string> = {
-  gold: "bg-gold-light text-foreground hover:shadow-lg",
+  gold: "bg-gold-light text-button-ink hover:shadow-lg",
   wa: "bg-whatsapp text-whatsapp-foreground hover:shadow-lg",
   ghost: "border-current",
-  lila: "bg-primary text-primary-foreground hover:shadow-lg",
+  lila: "bg-button-lila text-white hover:shadow-lg",
 };
 
 export const Btn = ({ to, variant = "gold", icon, className, children }: { to: string; variant?: BtnVariant; icon?: ReactNode; className?: string; children: ReactNode }) => {
@@ -201,7 +201,7 @@ export const KanalSection = () => (
         <Btns className="mt-2"><Btn to={WHATSAPP_CHANNEL_URL} variant="wa" icon={<WaIcon />}>Kanal kostenlos abonnieren</Btn></Btns>
         <p className="text-[0.95rem] text-aubergine-muted mt-4">Kostenlos, jederzeit abbestellbar. Deine Telefonnummer bleibt für andere unsichtbar.</p>
       </div>
-      <div className="hidden md:block bg-card text-card-foreground p-4 rounded-3xl w-48 text-center text-sm">
+      <div className="hidden md:block bg-white text-button-ink p-4 rounded-3xl w-48 text-center text-sm">
         <img src={asset("relaunch/qr-kanal.svg")} alt="QR-Code zum WhatsApp-Kanal" width={160} height={160} loading="lazy" className="w-full h-auto" />
         <div className="mt-2">Mit dem Handy scannen</div>
       </div>

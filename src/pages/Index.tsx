@@ -104,7 +104,7 @@ const Index = () => (
               ["Essen und Trinken:", "Wer vergisst, dass er Durst hat, trinkt zu wenig. Es gibt Wege, die im Alltag funktionieren."],
               ["Pflegegeld:", "Bei Demenz gibt es Besonderheiten, die viele Familien nicht kennen."],
             ].map(([b, t]) => (
-              <li key={b} className="bg-sand rounded-2xl px-5 py-4 leading-relaxed"><b>{b}</b> {t}</li>
+              <li key={b} className="leading-relaxed"><b>{b}</b> {t}</li>
             ))}
           </ul>
           <P>Du bekommst also beides: Pflegewissen für den Alltag und den Blick einer Spezialistin für Demenz. Mit oder ohne Diagnose.</P>

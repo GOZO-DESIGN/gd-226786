@@ -50,7 +50,7 @@ export const Header = () => {
         to="/#leitfaden"
         onClick={close}
         className={cn(
-          "inline-flex items-center justify-center rounded-full bg-gold-light text-foreground font-bold px-5 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5",
+          "inline-flex items-center justify-center rounded-full bg-gold-light text-button-ink font-bold px-5 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5",
           mobile ? "min-h-[48px] text-lg mt-2" : "min-h-[44px] text-[0.95rem]",
         )}
       >
